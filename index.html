@@ -1,380 +1,1822 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Encrypted Daily Store Report</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Daily Store Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#071512;--card:#0e2a22;--card2:#12352a;--text:#f2fbf7;--muted:#a9c8bb;--accent:#19c37d;--accent2:#0ea968;--warn:#f5c542;--danger:#ff6b6b;--border:#1f4a3a}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.45}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 90px}
-h1{font-size:32px;margin:8px 0 4px}h2{font-size:26px;margin:6px 0 12px}h3{margin:18px 0 8px}
-.sub{color:var(--muted);margin:0 0 18px}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin:14px 0}
-.bigbtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card2);color:var(--text);border:2px solid var(--border);border-radius:22px;padding:26px 20px;margin:14px 0;font-size:26px;font-weight:800;cursor:pointer}
-.bigbtn small{display:block;font-size:16px;font-weight:500;color:var(--muted);margin-top:4px}
-.btn{display:block;width:100%;background:var(--accent);color:#04240f;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;margin:14px 0}
-.btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-.btn:disabled{opacity:.55}
-label{display:block;font-weight:700;margin:16px 0 6px}
-input,select,textarea{width:100%;padding:16px;border-radius:14px;border:2px solid var(--border);background:#082019;color:var(--text);font-size:19px}
-textarea{min-height:90px}input[readonly]{opacity:.85}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid label{margin-top:8px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:28px}}
-.msg{border-radius:14px;padding:14px;margin:14px 0;display:none}.msg.err{display:block;background:#3a1717;color:#ffd7d7;border:1px solid #7a2b2b}.msg.ok{display:block;background:#0d3524;color:#c9f5df;border:1px solid var(--accent2)}.msg.warn{display:block;background:#3a2f0d;color:#ffe9a8;border:1px solid var(--warn)}
-.hidden{display:none!important}.small{font-size:14px;color:var(--muted)}a{color:var(--accent)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:16px}.stat b{font-size:28px;display:block}.stat span{color:var(--muted)}
-details.report{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0}summary{cursor:pointer;font-size:20px;font-weight:800}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#3a2f0d;color:var(--warn);font-size:14px;font-weight:700;margin-left:6px}.badge.red{background:#3a1717;color:#ffb3b3}
-table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}td:first-child{color:var(--muted);width:45%}
-img.pic{max-width:100%;border-radius:14px;margin-top:10px}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,21,18,.96);border-top:1px solid var(--border)}.sticky .btn{max-width:728px;margin:0 auto}
-code{word-break:break-all}pre{white-space:pre-wrap;word-break:break-all;background:#082019;padding:12px;border-radius:12px}
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --surface2:#e4ede9; --ink:#10231d; --muted:#52665e;
+  --line:#c9d9d1; --brand:#0b5c46; --brand-ink:#ffffff; --accent:#0e7c66; --accent-soft:#dff2ec;
+  --amber:#8a5200; --amber-bg:#fff3d6; --amber-line:#e0bd6a;
+  --red:#b42318; --red-bg:#fdecea; --green:#0b6e4f; --green-bg:#e2f4ec;
+  --shadow:0 10px 30px rgba(11,60,45,.10); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1714; --surface:#15241f; --surface2:#1b2f28; --ink:#e8f2ee; --muted:#a7bcb3;
+    --line:#2a4038; --brand:#1a9a76; --brand-ink:#06231a; --accent:#35c49e; --accent-soft:#17382e;
+    --amber:#f2c66d; --amber-bg:#33270e; --amber-line:#6b551f;
+    --red:#ff9a8f; --red-bg:#3a1714; --green:#5fd6ae; --green-bg:#123327;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 56px}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ---------- home / login choice ---------- */
+.home{max-width:720px;margin:0 auto;padding-top:clamp(10px,4vh,40px)}
+.lockbadge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:800}
+.home h1{margin:16px 0 6px;font-size:clamp(2rem,8vw,2.9rem);line-height:1.1;font-weight:800}
+.home .sub{margin:0 0 28px;color:var(--muted);font-size:1.05rem}
+.biglogin{display:flex;align-items:center;gap:18px;width:100%;min-height:118px;text-align:left;border-radius:22px;padding:22px;margin:0 0 16px;border:2px solid var(--brand);box-shadow:var(--shadow)}
+.biglogin .ic{flex:0 0 60px;width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.biglogin .t{font-size:1.55rem;font-weight:800;line-height:1.15;display:block}
+.biglogin .d{font-size:.98rem;font-weight:600;opacity:.88;display:block;margin-top:3px}
+.biglogin .arrow{margin-left:auto;font-size:1.7rem;font-weight:800;flex:0 0 auto}
+.biglogin.store{background:var(--brand);color:var(--brand-ink)}
+.biglogin.store .ic{background:rgba(255,255,255,.16)}
+.biglogin.admin{background:var(--surface);color:var(--ink)}
+.biglogin.admin .ic{background:var(--accent-soft);color:var(--accent)}
+.biglogin.admin .d{color:var(--muted);opacity:1}
+.biglogin:active{transform:scale(.99)}
+.smallprint{color:var(--muted);font-size:.86rem;margin:18px 2px 0}
+.storegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+@media(max-width:380px){.storegrid{grid-template-columns:1fr}}
+.storebtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:112px;text-align:left;border-radius:18px;padding:16px;border:2px solid var(--brand);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.storebtn .sname{font-size:1.28rem;font-weight:800;line-height:1.2}
+.storebtn .scode{color:var(--muted);font-weight:700;font-size:.95rem}
+.storebtn .spin{margin-top:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:1.12rem;letter-spacing:.12em;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.storebtn:active{transform:scale(.99)}
+.storebtn:disabled{opacity:.55}
+.home h2.taphead{margin:24px 0 12px;font-size:1.4rem;font-weight:800}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:16px 0 0}
+summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem}
+details p,details li{color:var(--muted)}
+details ul{margin:8px 0;padding-left:20px}
+
+/* ---------- shared ---------- */
+.topbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
+.topbar .who{font-weight:800;font-size:1.05rem}
+.topbar .who small{display:block;color:var(--muted);font-weight:600;font-size:.85rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{margin:0 0 6px;font-size:1.45rem;line-height:1.25}
+.card h3{margin:22px 0 8px;font-size:1.05rem}
+.card p{margin:0 0 12px;color:var(--muted)}
+.lede{font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:14px 22px;border-radius:14px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:1.05rem;text-decoration:none;text-align:center}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+@media (prefers-color-scheme: dark){.btn.secondary{color:var(--accent)}}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.small{min-height:48px;padding:10px 16px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btnrow .btn{flex:1 1 200px}
+.btn.full{width:100%}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:.98rem}
+label .hint{font-weight:500;color:var(--muted);font-size:.86rem}
+input[type="text"],input[type="number"],input[type="date"],input[type="password"],select,textarea{width:100%;min-height:58px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);font-size:1.05rem}
+input[readonly]{background:var(--surface2);font-weight:800}
+textarea{min-height:110px;resize:vertical}
+textarea.code,code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem;word-break:break-all}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.showtoggle{margin-top:8px;min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--brand);font-weight:800}
+.pininput{text-align:center;font-size:2rem!important;font-weight:800;letter-spacing:.55em;padding-left:.55em!important;min-height:76px!important}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.field{margin-bottom:16px}
+.grid .field{margin-bottom:0}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+legend{font-weight:800;padding:0 8px;font-size:1.02rem}
+.note{border-radius:13px;padding:15px 17px;margin:14px 0;font-size:.98rem}
+.note.warn{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber)}
+.note.ok{background:var(--green-bg);border:1px solid var(--green);color:var(--green)}
+.note.err{background:var(--red-bg);border:1px solid var(--red);color:var(--red)}
+.note.info{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+.note strong{display:block;margin-bottom:2px;font-size:1.05rem}
+[hidden]{display:none!important}
+.status{font-weight:700;margin-top:12px;min-height:1.5em}
+.fingerprint{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.center{text-align:center}
+.bigcheck{width:84px;height:84px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;margin:8px auto 16px}
+
+/* setup steps */
+.stepcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.stepcard.done{border-color:var(--green)}
+.stephead{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+.stepnum{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+.stepcard.done .stepnum{background:var(--green);color:#fff}
+.stephead h2{margin:0;font-size:1.25rem}
+.stepcard p{color:var(--muted);margin:0 0 12px}
+.storerow{display:grid;grid-template-columns:1fr 118px 48px;gap:10px;margin-bottom:10px;align-items:center}
+.storerow input{min-height:56px}
+.storerow .pin{text-align:center;font-weight:800;letter-spacing:.2em}
+.rowdel{width:48px;height:56px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--red);font-size:1.2rem;font-weight:800}
+@media(max-width:480px){.storerow{grid-template-columns:1fr 96px 44px;gap:8px}}
+
+/* complaint picture */
+.uploadbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:76px;border-radius:16px;border:2.5px dashed var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:800;font-size:1.18rem;padding:16px;text-align:center}
+.uploadbtn:active{transform:scale(.99)}
+.picpreview{max-width:100%;max-height:320px;border-radius:14px;border:1px solid var(--line);margin-top:14px;display:block}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+
+/* admin results */
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+@media(min-width:760px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface2);border-radius:13px;padding:14px}
+.stat .v{font-size:1.3rem;font-weight:800;line-height:1.2}
+.stat .k{color:var(--muted);font-size:.82rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
+.thumb{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);padding:0;background:none}
+@media(max-width:820px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;background:var(--surface)}
+  td{border:0;padding:5px 0;text-align:left;display:flex;justify-content:space-between;gap:16px}
+  td::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:.82rem;flex:0 0 42%}
+  td:first-child{font-size:1.05rem;font-weight:800}
+  td:first-child::before{display:none}
+}
+.modal{position:fixed;inset:0;background:rgba(4,20,15,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal.open{display:flex}
+.modal figure{margin:0;max-width:min(920px,100%);max-height:90vh}
+.modal img{max-width:100%;max-height:78vh;border-radius:14px}
+.modal figcaption{color:#fff;margin-top:10px;text-align:center}
+.modal .btn{margin-top:12px}
+.foot{color:var(--muted);font-size:.9rem;text-align:center;margin-top:26px}
+/* sticky send button in the store form */
+#btn-send{position:sticky;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);z-index:15;box-shadow:0 12px 28px rgba(11,60,45,.35)}
+#report-form input,#report-form textarea,#report-form select,#report-form fieldset{scroll-margin-bottom:120px}
+/* admin summary cards */
+.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 6px}
+@media(min-width:760px){.summarygrid{grid-template-columns:repeat(4,1fr)}}
+.summarycard{background:var(--accent-soft);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.summarycard .sic{font-size:1.7rem;line-height:1.2}
+.summarycard .sv{font-size:1.55rem;font-weight:800;line-height:1.25;word-break:break-word}
+.summarycard .sk{color:var(--muted);font-weight:700;font-size:.92rem}
+/* badges */
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.9rem;border:1.5px solid}
+.badge.bad{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.badge.warn{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.badge.good{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+/* expandable store report cards */
+.reportcard{border:1.5px solid var(--line);border-radius:16px;margin:0 0 14px;background:var(--surface);overflow:hidden}
+.reporthead{display:block;width:100%;text-align:left;background:transparent;border:0;padding:18px;min-height:64px}
+.reporthead .rstore{display:block;font-size:1.3rem;font-weight:800;line-height:1.25}
+.reporthead .rmeta{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.reporthead .expandhint{display:block;color:var(--accent);font-weight:800;margin-top:10px}
+.reportbody{border-top:1px solid var(--line);padding:16px 18px 18px}
+.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.detailgrid{grid-template-columns:repeat(3,1fr)}}
+.detailitem{background:var(--surface2);border-radius:12px;padding:11px 13px}
+.detailitem .dk{display:block;color:var(--muted);font-weight:700;font-size:.86rem}
+.detailitem .dv{display:block;font-weight:800;font-size:1.08rem}
+.complaintblock,.changeblock{margin-top:16px}
+.complaintblock h4,.changeblock h4{margin:0 0 8px;font-size:1.05rem}
+.complaintblock .reason,.changeblock p{margin:8px 0 0;color:var(--ink)}
+.picbtn{display:block;width:100%;padding:0;border:0;background:none}
+.picbtn img{width:100%;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+/* table only on wide screens; cards everywhere else */
+#results-table-wrap{display:none}
+@media(min-width:1024px){
+  #results-cards{display:none}
+  #results-table-wrap{display:block;overflow-x:auto}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.biglogin:active,.uploadbtn:active{transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <section id="home">
-    <p class="sub">🔐 End-to-end encrypted</p>
-    <h1>Daily Store Report</h1>
-    <p class="sub">Tap your login to start.</p>
-    <button class="bigbtn" onclick="show('storeLogin')"><span>🏪 Store Login<small>Send today’s report</small></span><span>›</span></button>
-    <button class="bigbtn" onclick="showAdmin()"><span>🔐 Admin Login<small>See all store reports</small></span><span>›</span></button>
-    <div class="card"><h3>How it works</h3>
-      <p>• Store: log in with your store PIN, fill the daily report, tap send. It is locked (encrypted) on your phone before it is sent.</p>
-      <p>• Admin: log in with your passphrase and read every store’s report. Only the admin key can open them.</p>
-      <p>• Stores can never see another store’s report. History is kept for 1 month.</p>
-      <p class="small">Add to Home Screen: iPhone Safari → Share → Add to Home Screen. Android Chrome → ⋮ menu → Add to Home screen.</p>
-      <p class="small">The store PIN is a simple access gate on this shared link. The real protection is the encryption: report contents, including complaint pictures, are locked on the store phone and only the admin can open them.</p>
-    </div>
-    <p class="small">Encrypted on the device · Readable only by the admin</p>
-  </section>
+<main class="wrap">
 
-  <section id="storeLogin" class="hidden">
-    <button class="btn secondary" onclick="show('home')">← Back</button>
-    <h2>Store Login</h2><p class="sub">Choose your store, enter your PIN</p>
-    <div class="card">
-      <label>Store Name</label><select id="loginStore"></select>
-      <label>4-digit PIN</label><input id="loginPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
-      <div id="loginMsg" class="msg"></div>
-      <button class="btn" onclick="storeLogin()">Login</button>
-    </div>
-  </section>
+  <!-- ================= HOME: LOGIN CHOICE ================= -->
+  <section class="screen active" id="screen-home">
+    <div class="home">
+      <span class="lockbadge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        All set — tap to log in, no typing
+      </span>
+      <h1>Daily Store Report</h1>
+      <p class="sub">Just tap your store below — or tap Admin. No PIN typing, no passphrase typing.</p>
 
-  <section id="reportForm" class="hidden">
-    <h2>Daily Report</h2><p class="sub" id="reportStoreLabel"></p>
-    <div class="card">
-      <label>Date</label><input id="f_date" type="date">
-      <label>Store Name</label><input id="f_store" readonly>
-      <div class="grid">
-        <div><label>Sales (KD)</label><input id="f_sales" type="number" step="0.001" inputmode="decimal"></div>
-        <div><label>Gross Sales (KD)</label><input id="f_gross" type="number" step="0.001" inputmode="decimal"></div>
-        <div><label>DI GCA %</label><input id="f_di" type="number" step="0.01" inputmode="decimal"></div>
-        <div><label>TA GCA %</label><input id="f_ta" type="number" step="0.01" inputmode="decimal"></div>
-        <div><label>DT GCA %</label><input id="f_dt" type="number" step="0.01" inputmode="decimal"></div>
-        <div><label>DT SOS (seconds)</label><input id="f_sos" type="number" step="1" inputmode="numeric"></div>
-        <div><label>HD TC (count)</label><input id="f_hd" type="number" step="1" inputmode="numeric"></div>
-        <div><label>Keeta TC (count)</label><input id="f_keeta" type="number" step="1" inputmode="numeric"></div>
-        <div><label>Complaint (count)</label><input id="f_complaint" type="number" step="1" min="0" inputmode="numeric" value="0"></div>
-        <div><label>Cancellation (count)</label><input id="f_cancel" type="number" step="1" min="0" inputmode="numeric" value="0"></div>
-        <div><label>New Promo (quantity)</label><input id="f_promoQty" type="number" step="1" inputmode="numeric"></div>
-        <div><label>New Promo (KD)</label><input id="f_promoKd" type="number" step="0.001" inputmode="decimal"></div>
-        <div><label>Waste %</label><input id="f_waste" type="number" step="0.01" inputmode="decimal"></div>
+      <div class="note warn" style="margin:0 0 18px">
+        <strong>⚠️ Anyone with this link can open Admin and all store forms</strong>
+        All store PINs are shown below and Admin opens with one tap, as requested. Share this link only with people you trust.
       </div>
-      <h3>Complaint Picture</h3>
-      <input id="picInput" type="file" accept="image/*" class="hidden">
-      <button class="btn secondary" type="button" onclick="document.getElementById('picInput').click()">📷 Upload Complaint Picture</button>
-      <div id="picPreview"></div>
-      <label>Complaint Reason</label><textarea id="f_reason" placeholder="Required if complaint count is above 0"></textarea>
-      <label>Change of the Day</label><textarea id="f_change"></textarea>
-      <div id="formMsg" class="msg"></div>
+
+      <button type="button" class="biglogin admin" id="btn-go-admin" style="border-width:3px">
+        <span class="ic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>
+        </span>
+        <span><span class="t">Admin</span><span class="d" id="admin-btn-desc">Tap to open all store reports — no passphrase</span></span>
+        <span class="arrow" aria-hidden="true">&rsaquo;</span>
+      </button>
+
+      <h2 class="taphead">Tap your store to log in</h2>
+      <div class="storegrid" id="store-buttons">
+        <button type="button" class="storebtn" data-store="Sabahiya (B036)" data-pin="9707" aria-label="Log in as Sabahiya B036, PIN 9707"><span class="sname">Sabahiya</span><span class="scode">B036</span><span class="spin">PIN 9707</span></button>
+        <button type="button" class="storebtn" data-store="Riqqa (B034)" data-pin="2180" aria-label="Log in as Riqqa B034, PIN 2180"><span class="sname">Riqqa</span><span class="scode">B034</span><span class="spin">PIN 2180</span></button>
+        <button type="button" class="storebtn" data-store="Alkout (B118)" data-pin="9301" aria-label="Log in as Alkout B118, PIN 9301"><span class="sname">Alkout</span><span class="scode">B118</span><span class="spin">PIN 9301</span></button>
+        <button type="button" class="storebtn" data-store="Mangaf (B085)" data-pin="9783" aria-label="Log in as Mangaf B085, PIN 9783"><span class="sname">Mangaf</span><span class="scode">B085</span><span class="spin">PIN 9783</span></button>
+        <button type="button" class="storebtn" data-store="Hadiya (B082)" data-pin="4357" aria-label="Log in as Hadiya B082, PIN 4357"><span class="sname">Hadiya</span><span class="scode">B082</span><span class="spin">PIN 4357</span></button>
+        <button type="button" class="storebtn" data-store="Ahmadi (B130)" data-pin="4004" aria-label="Log in as Ahmadi B130, PIN 4004"><span class="sname">Ahmadi</span><span class="scode">B130</span><span class="spin">PIN 4004</span></button>
+        <button type="button" class="storebtn" data-store="Istrahat 1 (B014)" data-pin="9497" aria-label="Log in as Istrahat 1 B014, PIN 9497"><span class="sname">Istrahat 1</span><span class="scode">B014</span><span class="spin">PIN 9497</span></button>
+        <button type="button" class="storebtn" data-store="Istrahat 2 (B015)" data-pin="3968" aria-label="Log in as Istrahat 2 B015, PIN 3968"><span class="sname">Istrahat 2</span><span class="scode">B015</span><span class="spin">PIN 3968</span></button>
+        <button type="button" class="storebtn" data-store="Road 40 (B090)" data-pin="9970" aria-label="Log in as Road 40 B090, PIN 9970"><span class="sname">Road 40</span><span class="scode">B090</span><span class="spin">PIN 9970</span></button>
+        <button type="button" class="storebtn" data-store="Fahaheel (B124)" data-pin="2041" aria-label="Log in as Fahaheel B124, PIN 2041"><span class="sname">Fahaheel</span><span class="scode">B124</span><span class="spin">PIN 2041</span></button>
+      </div>
+      <div id="home-message" aria-live="polite"></div>
+
+      <details>
+        <summary>How it works</summary>
+        <ul>
+          <li><strong>Store:</strong> tap your store name above (your PIN is shown on the button), fill the daily report, tap send. It is locked (encrypted) on your phone before it is sent.</li>
+          <li><strong>Admin:</strong> tap the Admin button above — it opens straight into all store reports, no passphrase typing and no backup file needed.</li>
+          <li><strong>Warning:</strong> anyone with this link can tap Admin or any store. History is kept for 1 month, then it is hidden and should be deleted. Reports sent before this update were locked with the old key and cannot be opened anymore — new reports work normally.</li>
+        </ul>
+        <p><strong>Add to Home Screen:</strong> iPhone Safari &rarr; Share &rarr; Add to Home Screen. Android Chrome &rarr; &#8942; menu &rarr; Add to Home screen.</p>
+      </details>
+
+      <p class="smallprint">All PINs are visible and Admin opens with one tap, so treat this link itself as the key: anyone who has it can open Admin and every store form. Reports are still encrypted on the store phone before sending, including complaint pictures.</p>
     </div>
-    <div class="sticky"><button class="btn" id="sendBtn" onclick="sendReport()">🔐 Encrypt &amp; Send Report</button></div>
   </section>
 
-  <section id="sent" class="hidden">
-    <div class="card"><h2>✅ Report Sent</h2><p id="sentInfo"></p>
-      <button class="btn secondary" onclick="copyCipher()">Copy encrypted report (backup)</button>
-      <button class="btn" onclick="logout()">Logout</button>
+  <!-- ================= STORE LOGIN ================= -->
+  <section class="screen" id="screen-store-login">
+    <div class="home">
+      <div class="topbar">
+        <div class="who">Store Login<small>Choose your store, enter your PIN</small></div>
+        <button type="button" class="btn secondary small" data-back-home>&larr; Back</button>
+      </div>
+
+      <div class="card" id="store-not-ready" hidden>
+        <div class="note warn" style="margin:0">
+          <strong>Admin setup not finished yet</strong>
+          Stores cannot log in until the admin finishes setup and the final link is shared. Please ask your admin.
+        </div>
+      </div>
+
+      <div class="card" id="store-login-card">
+        <div class="field">
+          <label for="login-store">1 · Your store</label>
+          <select id="login-store"></select>
+        </div>
+        <div class="field">
+          <label for="login-pin">2 · Your 4-digit PIN <span class="hint">(numbers only)</span></label>
+          <input type="password" id="login-pin" class="pininput" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="4-digit store PIN">
+          <button type="button" class="showtoggle" id="btn-show-pin" aria-pressed="false">Show PIN</button>
+          <p class="smallprint" style="margin-top:10px"><strong>Important:</strong> the PIN is 4 numbers only, given by your admin. Do <strong>not</strong> type the store code (like B036) — the code is already in the store name above. First select <strong>your own store</strong>, then type <strong>your store&rsquo;s PIN</strong>.</p>
+        </div>
+        <div id="store-login-message" aria-live="polite"></div>
+        <button type="button" class="btn full" id="btn-store-login" style="min-height:68px;font-size:1.2rem">Login</button>
+        <p class="smallprint">Your PIN only opens your own store&rsquo;s report form. You cannot see any other store&rsquo;s report.</p>
+      </div>
     </div>
   </section>
 
-  <section id="adminLogin" class="hidden">
-    <button class="btn secondary" onclick="show('home')">← Back</button>
-    <h2>Admin Login</h2><p class="sub">Enter your passphrase to see all store reports directly.</p>
+  <!-- ================= STORE REPORT ================= -->
+  <section class="screen" id="screen-store-report">
+    <div class="topbar">
+      <div class="who"><span id="store-who">Store</span><small>Daily report · encrypted on this phone</small></div>
+      <button type="button" class="btn secondary small" id="btn-store-logout">Logout</button>
+    </div>
+
+    <form class="card" id="report-form" novalidate>
+      <h2>📝 Today&rsquo;s report</h2>
+      <p>Fill the numbers, then tap <strong>Encrypt &amp; send</strong> at the bottom.</p>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date" aria-label="Date" required>
+        </div>
+        <div class="field">
+          <label for="f-store">Store name <span class="hint">(locked)</span></label>
+          <input type="text" id="f-store" aria-label="Store name" readonly required>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>💰 Sales (KD)</legend>
+        <div class="grid two">
+          <div class="field">
+            <label for="f-sales">Sales by KD</label>
+            <input type="number" id="f-sales" aria-label="Sales by KD" min="0" step="0.001" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="f-gross">Gross sales by KD</label>
+            <input type="number" id="f-gross" aria-label="Gross sales by KD" min="0" step="0.001" inputmode="decimal" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🚗 GCA % and Drive Thru SOS</legend>
+        <div class="grid three">
+          <div class="field">
+            <label for="f-di">DI GCA %</label>
+            <input type="number" id="f-di" aria-label="DI GCA percent" min="0" step="0.01" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="f-ta">TA GCA %</label>
+            <input type="number" id="f-ta" aria-label="TA GCA percent" min="0" step="0.01" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="f-dt">DT GCA %</label>
+            <input type="number" id="f-dt" aria-label="DT GCA percent" min="0" step="0.01" inputmode="decimal" required>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="f-sos">DT SOS <span class="hint">(seconds)</span></label>
+          <input type="number" id="f-sos" aria-label="DT SOS seconds" min="0" step="1" inputmode="numeric" required>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🧾 Transactions and issues (count)</legend>
+        <div class="grid two">
+          <div class="field">
+            <label for="f-hd">HD TC <span class="hint">(count)</span></label>
+            <input type="number" id="f-hd" aria-label="HD TC count" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-keeta">Keeta TC <span class="hint">(count)</span></label>
+            <input type="number" id="f-keeta" aria-label="Keeta TC count" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-complaint">Complaint <span class="hint">(count)</span></label>
+            <input type="number" id="f-complaint" aria-label="Complaint count" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-cancel">Cancellation <span class="hint">(count)</span></label>
+            <input type="number" id="f-cancel" aria-label="Cancellation count" min="0" step="1" inputmode="numeric" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="complaint-box">
+        <legend>📷 Complaint picture &amp; reason</legend>
+        <p id="complaint-required-note">If Complaint count is above 0, a picture <strong>and</strong> the reason are required.</p>
+        <button type="button" class="uploadbtn" id="btn-upload-pic">📷 Upload Complaint Picture</button>
+        <input type="file" id="f-pic" class="visually-hidden" accept="image/*" aria-label="Upload complaint picture from camera or photo gallery">
+        <p class="smallprint" style="margin-top:8px">Tap the button, then choose <strong>Camera</strong> or <strong>Photo Gallery</strong>. The picture is shrunk on this phone and encrypted inside the report for Admin.</p>
+        <div id="pic-preview-wrap" hidden>
+          <img id="pic-preview" class="picpreview" alt="Complaint picture preview">
+          <p class="status" id="pic-status" aria-live="polite"></p>
+          <div class="btnrow">
+            <button type="button" class="btn secondary" id="btn-replace-pic">Replace picture</button>
+            <button type="button" class="btn danger" id="btn-remove-pic">Remove picture</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="f-reason">Complaint reason <span class="hint">(required if complaint count is above 0)</span></label>
+          <textarea id="f-reason" rows="3" placeholder="What happened?"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🎁 New promo and waste</legend>
+        <div class="grid three">
+          <div class="field">
+            <label for="f-promo-qty">New promo quantity</label>
+            <input type="number" id="f-promo-qty" aria-label="New promo quantity" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-promo-kd">New promo by KD</label>
+            <input type="number" id="f-promo-kd" aria-label="New promo by KD" min="0" step="0.001" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="f-waste">Waste %</label>
+            <input type="number" id="f-waste" aria-label="Waste percent" min="0" max="100" step="0.01" inputmode="decimal" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="f-change">Change of the day</label>
+        <textarea id="f-change" rows="3" placeholder="Any change, issue or note for today"></textarea>
+      </div>
+
+      <div id="store-message" aria-live="polite"></div>
+      <div id="send-backup-wrap" hidden>
+        <div class="field">
+          <label for="send-backup-text">Locked report backup — copy and send to admin</label>
+          <textarea id="send-backup-text" class="code" readonly rows="4"></textarea>
+        </div>
+        <button type="button" class="btn secondary full" id="btn-copy-send-backup">Copy locked report</button>
+        <p class="status" id="copy-send-backup-status" aria-live="polite"></p>
+      </div>
+      <button type="submit" class="btn full" id="btn-send" style="min-height:70px;font-size:1.2rem">🔒 Encrypt &amp; send report</button>
+    </form>
+  </section>
+
+  <!-- ================= STORE SUCCESS ================= -->
+  <section class="screen" id="screen-store-success">
+    <div class="home">
+      <div class="card center">
+        <div class="bigcheck" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </div>
+        <h2>Report sent ✅</h2>
+        <p id="success-text">Your encrypted report was sent. Admin can open it from the Admin button.</p>
+        <div class="btnrow">
+          <button type="button" class="btn secondary" id="btn-send-another">Send another report</button>
+          <button type="button" class="btn" id="btn-success-logout">Logout</button>
+        </div>
+        <details style="text-align:left">
+          <summary>Backup: locked report text</summary>
+          <p>If your admin says the report did not arrive, copy this locked text and send it to the admin. It is encrypted — nobody can read it without the admin key.</p>
+          <div class="field">
+            <label for="cipher-text">Encrypted report</label>
+            <textarea id="cipher-text" class="code" readonly rows="4"></textarea>
+          </div>
+          <button type="button" class="btn secondary full" id="btn-copy-cipher">Copy encrypted report</button>
+          <p class="status" id="copy-cipher-status" aria-live="polite"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN LOGIN ================= -->
+  <section class="screen" id="screen-admin-login">
+    <div class="home">
+      <div class="topbar">
+        <div class="who">Admin Login<small>Only you can open store reports</small></div>
+        <button type="button" class="btn secondary small" data-back-home>&larr; Back</button>
+      </div>
+
+      <div class="card" id="admin-unlock-card">
+        <h2>🔐 Enter your passphrase</h2>
+        <p>Unlocking happens only on this device — your key and passphrase are never sent anywhere. On a <strong>new phone or new link</strong>, first import your private-key backup file below, then enter the same passphrase.</p>
+        <div id="admin-device-status" aria-live="polite"></div>
+        <div class="field">
+          <label for="admin-pass">Passphrase <span class="hint">(the one you created in Admin Setup, at least 10 characters)</span></label>
+          <input type="password" id="admin-pass" autocomplete="current-password" style="min-height:66px;font-size:1.15rem">
+          <button type="button" class="showtoggle" id="btn-show-admin-pass" aria-pressed="false">Show passphrase</button>
+        </div>
+        <div id="admin-login-message" aria-live="polite"></div>
+        <button type="button" class="btn full" id="btn-admin-unlock" style="min-height:68px;font-size:1.2rem">Unlock &amp; see reports</button>
+
+        <details id="admin-import-details">
+          <summary>New device? Import your backup file</summary>
+          <p>Choose the private-key backup file you downloaded during setup, enter the same passphrase above, then tap the button below. The encrypted backup will be saved on this device for next time.</p>
+          <div class="field">
+            <label for="admin-backup-file">Private-key backup file</label>
+            <input type="file" id="admin-backup-file" accept=".json,application/json,text/plain" style="width:100%;min-height:56px;padding:12px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface)">
+          </div>
+          <div class="field">
+            <label for="admin-backup-paste">…or paste the backup file contents</label>
+            <textarea id="admin-backup-paste" class="code" rows="3" placeholder="Paste backup JSON here if you cannot pick the file"></textarea>
+          </div>
+          <button type="button" class="btn secondary full" id="btn-admin-import">Import backup &amp; unlock</button>
+        </details>
+
+        <div class="btnrow">
+          <button type="button" class="btn secondary" id="btn-go-setup">First time? Do admin setup</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN SETUP (FIRST TIME) ================= -->
+  <section class="screen" id="screen-admin-setup">
+    <div class="topbar">
+      <div class="who">Admin Setup<small>One time only · follow steps 1 to 5</small></div>
+      <button type="button" class="btn secondary small" data-back-home>&larr; Back</button>
+    </div>
+
+    <div class="stepcard" id="step1">
+      <div class="stephead"><span class="stepnum">1</span><h2>Create your passphrase</h2></div>
+      <p>This passphrase locks your private key. You will type it every time you log in as Admin. At least 10 characters — use a sentence you will remember.</p>
+      <div class="grid two">
+        <div class="field">
+          <label for="setup-pass">Passphrase</label>
+          <input type="password" id="setup-pass" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="setup-pass2">Repeat passphrase</label>
+          <input type="password" id="setup-pass2" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="status" id="step1-status" aria-live="polite"></p>
+    </div>
+
+    <div class="stepcard" id="step2">
+      <div class="stephead"><span class="stepnum">2</span><h2>Generate your keys</h2></div>
+      <p>Two keys are made in this browser: a public key that locks reports, and a private key that only you hold to unlock them.</p>
+      <button type="button" class="btn full" id="btn-generate" style="min-height:64px">Generate my keys</button>
+      <p class="status" id="step2-status" aria-live="polite"></p>
+      <div id="fingerprint-wrap" hidden>
+        <p>Key fingerprint (for checking):</p>
+        <p class="fingerprint mono" id="public-fingerprint"></p>
+      </div>
+    </div>
+
+    <div class="stepcard" id="step3">
+      <div class="stephead"><span class="stepnum">3</span><h2>Add your stores &amp; PINs</h2></div>
+      <p>Type each store name and give it a 4-digit PIN. Give each store only its own PIN. PINs are never saved as plain numbers — only a scrambled (salted hash) version goes into the Setup Code.</p>
+      <div id="store-rows"></div>
+      <button type="button" class="btn secondary full" id="btn-add-store">+ Add another store</button>
+      <p class="status" id="step3-status" aria-live="polite"></p>
+    </div>
+
+    <div class="stepcard" id="step4">
+      <div class="stephead"><span class="stepnum">4</span><h2>Download your private-key backup</h2></div>
+      <div class="note warn">
+        <strong>If you lose the passphrase or this backup file, reports cannot be recovered.</strong>
+        Nobody — not Muse, not Google — can unlock them for you. Keep the file in two places, like your desktop and a USB stick.
+      </div>
+      <button type="button" class="btn full" id="btn-download-backup" style="min-height:64px">Download private-key backup</button>
+      <p class="status" id="step4-status" aria-live="polite"></p>
+    </div>
+
+    <div class="stepcard" id="step5">
+      <div class="stephead"><span class="stepnum">5</span><h2>Send the Setup Code to Muse</h2></div>
+      <p>Tap below to make <strong>one Setup Code</strong>, copy it, and send it to Muse in chat. Muse puts it into the app, then gives you the final link to send to your stores.</p>
+      <p>The Setup Code contains only the public key, store names and scrambled PINs. It does <strong>not</strong> contain your private key, passphrase, or plain PINs — it is safe to send.</p>
+      <button type="button" class="btn full" id="btn-make-setup-code" style="min-height:64px">Create Setup Code</button>
+      <p class="status" id="step5-status" aria-live="polite"></p>
+      <div id="setup-code-wrap" hidden>
+        <div class="field">
+          <label for="setup-code">Setup Code — copy all of it</label>
+          <textarea id="setup-code" class="code" readonly rows="6"></textarea>
+        </div>
+        <button type="button" class="btn full" id="btn-copy-setup-code" style="min-height:64px;font-size:1.15rem">Copy Setup Code</button>
+        <p class="status" id="copy-setup-status" aria-live="polite"></p>
+      </div>
+    </div>
+
     <div class="card">
-      <label>Admin Passphrase</label><input id="adminPass" type="password" autocomplete="current-password">
-      <div id="adminMsg" class="msg"></div>
-      <button class="btn" onclick="adminUnlock()">Unlock &amp; Show Reports</button>
-      <h3>New device?</h3>
-      <p class="small">Import your private-key backup file, then enter your passphrase above.</p>
-      <input id="backupInput" type="file" accept=".json,application/json,text/plain">
-      <button class="btn secondary" onclick="show('adminSetup')">Admin Setup (new keys / add stores)</button>
+      <h2>After you send the code</h2>
+      <p>Muse embeds it and gives you the final store link. Send that link to your stores with each store&rsquo;s own PIN. On this device, Admin Login will then ask only for your passphrase.</p>
+      <div class="btnrow">
+        <button type="button" class="btn secondary" id="btn-setup-to-login">Go to Admin Login</button>
+      </div>
     </div>
   </section>
 
-  <section id="adminSetup" class="hidden">
-    <button class="btn secondary" onclick="show('adminLogin')">← Back</button>
-    <h2>Admin Setup</h2>
+  <!-- ================= ADMIN VIEW ================= -->
+  <section class="screen" id="screen-admin-view">
+    <div class="topbar">
+      <div class="who">Admin · All Store Reports<small>Decrypted only on this device</small></div>
+      <button type="button" class="btn secondary small" id="btn-admin-logout">Logout</button>
+    </div>
+
     <div class="card">
-      <p>Only use this to create new keys or add stores. Your current 10-store setup already works.</p>
-      <label>New Admin Passphrase</label><input id="setupPass" type="password">
-      <label>Stores (one per line: StoreName:PIN)</label><textarea id="setupStores" placeholder="Store Name (B000):PIN"></textarea>
-      <button class="btn" onclick="adminSetup()">Generate Keys &amp; Backup</button>
-      <div id="setupMsg" class="msg"></div>
-      <div id="setupOut"></div>
+      <h2>📋 Store reports</h2>
+
+      <div id="direct-live" hidden>
+        <p class="status" id="feed-status" aria-live="polite" style="margin-top:0">Loading reports…</p>
+        <p class="smallprint" id="feed-updated" style="margin-top:4px"></p>
+        <button type="button" class="btn full" id="btn-refresh-feed" style="min-height:64px;font-size:1.15rem;margin-top:12px">🔄 Refresh reports</button>
+      </div>
+
+      <p class="smallprint">⚠️ Anyone with this link can open this Admin view. The direct feed contains only encrypted (locked) reports and decryption happens only on this device. History is kept for 1 month: reports older than 30 days are automatically hidden here. Reports sent before the one-tap update were locked with the old key and will show as could not be opened.</p>
     </div>
+
+    <details id="advanced-import">
+      <summary>Advanced / backup way</summary>
+      <p>Only if direct view is not working: in Google Forms, open the responses and download them as CSV, then upload that file here. Or paste locked report text — one report per line.</p>
+      <div class="field">
+        <label for="admin-csv-file">Responses CSV from Google Forms</label>
+        <input type="file" id="admin-csv-file" accept=".csv,text/csv,text/plain" style="width:100%;min-height:56px;padding:12px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface)">
+      </div>
+      <div class="field">
+        <label for="admin-paste">…or paste encrypted reports</label>
+        <textarea id="admin-paste" class="code" rows="4" placeholder="Paste one encrypted report per line"></textarea>
+      </div>
+      <button type="button" class="btn full" id="btn-decrypt" style="min-height:64px;font-size:1.15rem">Decrypt &amp; show reports</button>
+      <p class="status" id="decrypt-status" aria-live="polite"></p>
+    </details>
+
+    <div class="card" id="results-card" hidden>
+      <h2>📋 Store reports</h2>
+      <div class="grid two">
+        <div class="field">
+          <label for="filter-date">Filter by date</label>
+          <input type="date" id="filter-date">
+        </div>
+        <div class="field">
+          <label for="filter-store">Filter by store</label>
+          <select id="filter-store"><option value="">All stores</option></select>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn secondary" id="btn-clear-filters">Clear filters</button>
+        <button type="button" class="btn" id="btn-export">Download decrypted CSV</button>
+      </div>
+      <div class="summarygrid" id="summary-cards"></div>
+      <div class="statgrid" id="stats"></div>
+      <p class="status" id="results-status" aria-live="polite"></p>
+      <div id="results-cards"></div>
+      <div id="results-table-wrap"></div>
+    </div>
+
+    <details>
+      <summary>How the encryption protects your reports</summary>
+      <ul>
+        <li><strong>Locked on the store phone:</strong> the report — including the complaint picture — is encrypted in the browser with a fresh AES-256 key, and that key is locked with your RSA-3072 public key. No store name or number travels outside the locked text.</li>
+        <li><strong>Google is only a mailbox:</strong> it stores locked text it cannot read. Google can still see that a submission arrived and when, but not the contents.</li>
+        <li><strong>One-tap Admin:</strong> the Admin key is built into this app and unlocks automatically when Admin is tapped, so anyone with this link can open all reports. Decryption happens locally on this device.</li>
+        <li><strong>Store PINs:</strong> shown on the opening screen; tapping a store logs straight into its locked report form.</li>
+        <li><strong>1-month history:</strong> reports older than 30 days are hidden here. Delete old responses in Google Forms monthly.</li>
+      </ul>
+    </details>
   </section>
 
-  <section id="adminView" class="hidden">
-    <h2>📋 Store Reports</h2><p class="sub" id="adminUpdated"></p>
-    <div class="cards">
-      <div class="stat"><span>Total Sales</span><b id="stSales">—</b></div>
-      <div class="stat"><span>Stores Submitted</span><b id="stStores">—</b></div>
-      <div class="stat"><span>Complaints</span><b id="stComplaints">—</b></div>
-      <div class="stat"><span>Cancellations</span><b id="stCancels">—</b></div>
-    </div>
-    <div id="feedMsg" class="msg"></div>
-    <button class="btn" onclick="loadReports()">↻ Refresh Reports</button>
-    <button class="btn secondary" onclick="exportCsv()">Download Decrypted CSV</button>
-    <div id="reports"></div>
-    <button class="btn secondary" onclick="logout()">Logout</button>
-    <p class="small">History is kept for 1 month. Reports older than 30 days are automatically hidden here.</p>
-  </section>
+  <p class="foot">Tap to log in · Anyone with this link can open Admin and all store forms</p>
+</main>
+
+<div class="modal" id="pic-modal" role="dialog" aria-modal="true" aria-label="Complaint picture">
+  <figure>
+    <img id="modal-img" alt="Complaint picture, enlarged">
+    <figcaption id="modal-cap"></figcaption>
+    <div style="text-align:center"><button type="button" class="btn" id="btn-close-modal">Close</button></div>
+  </figure>
 </div>
 
 <script>
-const CONFIG = {"v": 1, "type": "edsr-setup", "publicKeyJwk": {"alg": "RSA-OAEP-256", "e": "AQAB", "ext": true, "key_ops": ["encrypt"], "kty": "RSA", "n": "0fqK6UKc5GnO3QphtpbWT6UyONeAm2BJfJkhNsC2sOZ4yvUe-nGvnJQYydH5Q46ZgOOZRzI1VHMMKQNZZ1B_s1YCcw7z6fhWAxo6ArRc1rKpB_44VudXDa28dqrPhQ4K1T_hLptyKhC5z0yfQZsvajPTYOA33TMjME1nhVMpuNDPiWGLxoxeRyjU5MyGNDi2IQuYjG-NkE8GU4bypD-b9PDwb43wHkCZ_8D_sGQMfdCCvUnG8tAdy5wIW750SFw0rs_ch6m00cNu_lKhtZhdwOZvvqmlw0tqC2nPCEzOqcnz3f-pXb2jhdR1IyMXykEwfaBIG7B-ZYznNyWS-Bbdm7ZaaQNtyaDyU200Doh4-nDt3uvXGz4Bh5Xfz5IUhGLXyfZghozDiQR2yZ4ho_r5519_HL5679XptvqloSEykxWVJviaunrhmZszZNzn5g8hx4CRb_XJ6eqR0fnuu0zLBOXkQ9kDnmsdtwSuoTmyIvQv5e5tKS41RmWIo2twsEcl"}, "fingerprint": "ADEE C8A0 8A38 98FB 7C5F 6F25 9468 E65C", "stores": ["Sabahiya (B036)", "Riqqa (B034)", "Alkout (B118)", "Mangaf (B085)", "Hadiya (B082)", "Ahmadi (B130)", "Istrahat 1 (B014)", "Istrahat 2 (B015)", "Road 40 (B090)", "Fahaheel (B124)"], "pinHashes": {"Sabahiya (B036)": {"salt": "71ef60edda15a4d93fd00e8102bdab40", "hash": "220680830350e1113bb37da61cb5d92e30a6976aecd7613f0fa1d23906fa6bbc"}, "Riqqa (B034)": {"salt": "bca66690ccec2c8e50b354b0e77b9fa8", "hash": "7b663c7caaf8e92c60ff2d40f3dba1977e923078d7add9154235a11b2a0d4a04"}, "Alkout (B118)": {"salt": "93746e78af738f0fed4a97ee1a6db1ca", "hash": "07d90a9b49afcec3da83e70eeb8cddf4a524231af2f3c2257b10c22e0673f51b"}, "Mangaf (B085)": {"salt": "74fe4fe12b36a3475c99cf72c2076535", "hash": "97d4b8b0894a44e73db0e76238fc8f5a6470acf6f9c833514584e72a0ca21cc0"}, "Hadiya (B082)": {"salt": "019aba3ba8728c6daafa8be714a0944c", "hash": "7825ac66b8ff8ec1ab3ea63949b1d74d33330205e310e9daf9c34a0de2529b51"}, "Ahmadi (B130)": {"salt": "d712521dcc8e003c7934f3f686b6b88e", "hash": "8ec68bfde36674320ef60b5be380649a3c8d3b25ca3d968ffe41d0ec4f8c242f"}, "Istrahat 1 (B014)": {"salt": "4b8b7b837ab353eb8bfcea4e14f21f0b", "hash": "00a0d991c252a9e0a91ce373b6d7df9eb940f6f2b402cf950d93c7623dfe3482"}, "Istrahat 2 (B015)": {"salt": "924f8acdb4926041c29413265a6017f2", "hash": "79b6b458cf7abc315325313a1737484027425535e66a54c6e63d8152442ab197"}, "Road 40 (B090)": {"salt": "d9e9f1172a85ba870981d6d3a912341e", "hash": "1efafa5493d27d25e707de120848154209de6e4370faf37896523b2715b84571"}, "Fahaheel (B124)": {"salt": "32f4ef6cf90f932f6e5c74a320539b2d", "hash": "4d8b25228031f9e1d73d82e4af70f2267c8d4669a16883e9466b019a33317029"}}};
-const MAILBOX_URL = "https://docs.google.com/forms/d/e/1FAIpQLScswngde4A-DPsHJ10Bwp5m-n3SnNwdg_2yymyvAlDemiHBRA/formResponse";
-const MAILBOX_FIELD = "entry.1773170599";
-const DIRECT_FEED_URL = "https://docs.google.com/spreadsheets/d/1K1OA7LvyfE2YJKtldRQToEMsmKRNTz8lZH_6P5VocIY/export?format=csv";
-let currentStore=null, complaintPicture="", lastCipher="", adminPrivateKey=null, decryptedReports=[];
-const $=id=>document.getElementById(id);
-const enc=new TextEncoder(), dec=new TextDecoder();
-function show(id){["home","storeLogin","reportForm","sent","adminLogin","adminSetup","adminView"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
-function msg(id,text,type){const e=$(id);e.textContent=text;e.className="msg "+type;}
-function b64(buf){let s="";new Uint8Array(buf).forEach(b=>s+=String.fromCharCode(b));return btoa(s);}
-function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer;}
-function hex(buf){return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-CONFIG.stores.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;$("loginStore").appendChild(o);});
-$("f_date").value=new Date().toISOString().slice(0,10);
+"use strict";
+/* ================================================================
+   CONFIG — one-tap login build, fresh RSA-OAEP-3072 keypair
+   (key fingerprint 4251 0683 723D CA38 6CD1 81E3 48F0 4FCB). 10 stores with PINs shown on the
+   opening screen; tapping a store logs straight in.
+   The private key below is embedded encrypted with the Admin
+   passphrase and auto-unlocked in code when Admin is tapped, so
+   anyone with this link can open Admin and all store forms.
+   Reports encrypted to the previous key cannot be opened. 
+   ================================================================ */
+var ADMIN_PUBLIC_KEY_JWK = {"key_ops":["encrypt"],"ext":true,"alg":"RSA-OAEP-256","kty":"RSA","n":"mv4lk_piCh3OMG9pdVKOOTU6-w93rcfsibIGZd-RyBn9HwU_3mybrkNCuHchCX-OorUuOPmIlf0dnd89H7IqOo83Hg_KNsycnHdx-nqZnbc20b688IDiXq627NZyZRqPNSk5fvr7MJhU5goc8-sAggZbIK-ooKdocPyN5XFb92PqZIva-uwAumFxUaQbCLGeBDekEg5lBAub2HnSi2O1dMKM3_fYevs8QDcBhWMWeRqWjRFTJrJruIb8ctU2MIsS8iSyhkk6HTM9eFKitVxY38umRT9tnU3MAA9ohBUF17781RitSRGMGaapBmATavCQpEb8q3J7_LkcykXY3jJR4eB3fkqauZ8LjN1C4gr2-AASzcsiJz8WAFv-PltdPPycE5CQFTWRLD0KhI3QemUFK_6B7oj0gfyvMNu-fKdaE-8vwvC1SbHYnTBWYTEekSizSfwlEKToxIBIRtgWWR24KCEfhOg6GGCZOCgF2C5p-2U6qnIBtdCgHZdIuRoDDXgn","e":"AQAB"};
+var ADMIN_EMBEDDED_BACKUP = {"type":"encrypted-daily-store-report-private-key","v":1,"createdAt":"2026-12-22T00:48:01.068Z","fingerprint":"4251 0683 723D CA38 6CD1 81E3 48F0 4FCB","publicKeyCode":"EDSR-PUB-v1.eyJrZXlfb3BzIjpbImVuY3J5cHQiXSwiZXh0Ijp0cnVlLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJrdHkiOiJSU0EiLCJuIjoibXY0bGtfcGlDaDNPTUc5cGRWS09PVFU2LXc5M3JjZnNpYklHWmQtUnlCbjlId1VfM215YnJrTkN1SGNoQ1gtT29yVXVPUG1JbGYwZG5kODlIN0lxT284M0hnX0tOc3ljbkhkeC1ucVpuYmMyMGI2ODhJRGlYcTYyN05aeVpScVBOU2s1ZnZyN01KaFU1Z29jOC1zQWdnWmJJSy1vb0tkb2NQeU41WEZiOTJQcVpJdmEtdXdBdW1GeFVhUWJDTEdlQkRla0VnNWxCQXViMkhuU2kyTzFkTUtNM19mWWV2czhRRGNCaFdNV2VScVdqUkZUSnJKcnVJYjhjdFUyTUlzUzhpU3loa2s2SFRNOWVGS2l0VnhZMzh1bVJUOXRuVTNNQUE5b2hCVUYxNzc4MVJpdFNSR01HYWFwQm1BVGF2Q1FwRWI4cTNKN19Ma2N5a1hZM2pKUjRlQjNma3FhdVo4TGpOMUM0Z3IyLUFBU3pjc2lKejhXQUZ2LVBsdGRQUHljRTVDUUZUV1JMRDBLaEkzUWVtVUZLXzZCN29qMGdmeXZNTnUtZktkYUUtOHZ3dkMxU2JIWW5UQldZVEVla1NpelNmd2xFS1RveElCSVJ0Z1dXUjI0S0NFZmhPZzZHR0NaT0NnRjJDNXAtMlU2cW5JQnRkQ2dIWmRJdVJvRERYZ24iLCJlIjoiQVFBQiJ9","kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":310000,"salt":"iCbB2q9yyJ1hpv3sFMMbhA=="},"cipher":{"name":"AES-GCM","iv":"O5AwAuUx2tU8flJZ"},"ciphertext":"dzajD6OebuMlfhFAYsXjDFrVyGu4ZPoKu8rOXKNRHsih0mQhFYwpD4G7lt1v3UqCWJ7cY7zuL8vhsVmKmnMvKYNzNG5hoPQAHLs3+Ej2/G3ETNaNx6Xovjpj/yMBVLoh9fD17+hSnANJ1AgCp+M21b3cs1L9hxCuMJ2tsyC1EbtYiqqCcNJ0N/Gilxyh4i9w/sOv4fKjvoSNPC4GdHSf0CRnZuxrGrxplqOyh3fxz+Ns+2kKdxsgtKsNAIkO/gejFPv16X9bZ/tqYVwupE+x5pYKiBvjLqqFfWIE5qxkLxsy6c/GYZGl/qTfzplW26vjCHKZjzkNyN3GIL720e3X/G02DsNDKGUKEu+XEul6jTcZLPTx9aaT/kBGJde4530kC+ZUZn7R3+DBysIx7aE9VzWD95na57hIXj8Q2NPv9htK5hXvXWIJi1HpwfiFxm7uRfGV+JUxnFz9xQwXzYnjtJ+CDahLlS2otxF3+yiaRaisBa4cMJ32Qj4hsEUdJsfLa1OWEmEoNjeZdxmuOjcdBcAhPnYZxf4LlAyVkHyZpnLBIoTjNLwJoPIXi4fC05h91mLh/R0oQeICBSZ91uKkI9P9+UuOpGJIfC61sVssu0XnKdCDvbpaU7FuI2vM7PyZJ5DHWipJw/4ALQZ1i2A839HB1kLEbJdxyaOLGLqVJms+weR8rJcQwkOJtjOGZhlHge1D7lh2N8cSM0yE9nwyt6hbjVJBMQuDpSFEzhEf07IwYuz72myfdEZNiKsB0bNRyjrYZzpUP+7RXfMaHiZiBxP4AautILUBbH5sON7ef7sJgtggF6TbjWF+bMGF4X8lh+jOVKRGiSqC8LMSJeeN+m4Qogbx14QoAXqTQv0kmpGnnnndYfq6XJhqiia5OwZQXiycKpVxM6C0xhroOKG5XM47mdcaae8e2YOz1l7WC86yDoUxM8Fow8x1yitspYhH5T2nRT8ym94s0zn+1WDyYc4fPTWpwvcfyCU3VdkT6sC8mgH1X7/uvK4yf70HU6Y2isByhe9ZIuoxKpvEytycN02ZrVBJWz4DhRdXfenejIM+Y2Emxnrh6utkHBwyust7kbsGgRf/z99rovWNfN0o9SGGxqOc8LtzAi2TDcxauLXomijFabdbHMKtgsPQ0IxyEr6WnQtIzsBN4H8btt16pluC1UWzeRDZzOjKWvHortxqsAsbNCKpE5WvURJUnq9dsOW1OlxXEjiNTWqGsdUMa5YTfz3JpcjbBx2sL+XUMsb8h4449JlpPflAKVfzuu9sJJOMurB36ePfYKpcZxMB8vXYaRhXARVpeaOasIxOAW3ljYWVqiuv4DD57F9Pdavmqc5Nf3Rwglqhw2Zm1sTsJEhbbuXmvku5WWVwnAFqWclHfvDa5V3aerYxhI8yy8bwB6uaIcW1PEcgkqumCyOGHnHkBjcSUOYD3UDmL1QS0qOBys1dweAAbeoTJYqem3ki0AapbdI5/HriJaiq+8zfvdDcG7caF2AvR4CcyiAlFu9UQSLRtbuUamqs2NFPJuwKgKW2IMZHxfq98oXms+nNhy16AQKChT14E1NZI6ismAVIMXyV/Ha7OSIf0R4mo0Emv+GzLdrNI2bRp1221V0WmvEVwyswnPo0ho3cXlS2pJ4lOyRvcakJ8a9d8dyI7pK9bEshbDgzqasN3r+HXbtL5llXI9JcKflc3F6fk0rXSaaLd2hgbUMeQya9OWccCQwC071TA6Ev50j0gzQGpmuFTmERJ6vIaRPwkrNJ310oTIK3bXVUP4Kw00gVIkPwaNT2j/NokqLvTAoSCcBkheQdrXGAjwL5jezO0a5ZnQpuH0l5g2cuW1B8tKFvIgvIHjKdVFU7wUSQ0+liKraw0zTi3hGujZu3Ya+UH5JQ+UCzbw0Lx2/Ghs8CuRtctAWLUZAPfyFX61WVUh9QZwoS+3wykma9en87pIZFkwuTEGIe8zN5zqnduPK/FIXKKrXkH9J0cpqjT68ilfoeJvYKy7u+ZJoK56PANXxT17+Zyidsm4qhinIhWlotSrhONlKyQAXXVNFKoCpTiUl7DzBn+4XXhoJzEaleo3zV1JGAi9psGTds+Ik2oKpNhA4Gu/tzlBU0LHh0/UDhNUa/WHEQOUrgwQlj6g9JZ2DHYjt3YH0k2oeflUNMygJPvLYBz3cNpZatqDa/l3ZNrq/rlzorrwuZAPRO42ioWLQVj0GxzlAedaL5JYP/QLQHAj1SGXNFOwvSJ2Uy718+Hw4G6jj2wccdeJe0/0mjud6ou2aQ98FBEsNauRLN+KlBFe1GZp4n7M3gohKdCSvHaULj/HZHVxqkMYYYP726n9L6yoy9DaeDjKNmukEYV9lmiySsp/CaEgRX0mVj89ji1Eb/Uvj8/om1BGuVqdUWMH9Yt7gbzF9wyzhX"};
+var ADMIN_AUTO_PASSPHRASE = "Yousef0102";
+var STORE_LIST = ["Sabahiya (B036)", "Riqqa (B034)", "Alkout (B118)", "Mangaf (B085)", "Hadiya (B082)", "Ahmadi (B130)", "Istrahat 1 (B014)", "Istrahat 2 (B015)", "Road 40 (B090)", "Fahaheel (B124)"];
+var STORE_PIN_HASHES = {"Sabahiya (B036)": {"salt": "71ef60edda15a4d93fd00e8102bdab40", "hash": "220680830350e1113bb37da61cb5d92e30a6976aecd7613f0fa1d23906fa6bbc"}, "Riqqa (B034)": {"salt": "bca66690ccec2c8e50b354b0e77b9fa8", "hash": "7b663c7caaf8e92c60ff2d40f3dba1977e923078d7add9154235a11b2a0d4a04"}, "Alkout (B118)": {"salt": "93746e78af738f0fed4a97ee1a6db1ca", "hash": "07d90a9b49afcec3da83e70eeb8cddf4a524231af2f3c2257b10c22e0673f51b"}, "Mangaf (B085)": {"salt": "74fe4fe12b36a3475c99cf72c2076535", "hash": "97d4b8b0894a44e73db0e76238fc8f5a6470acf6f9c833514584e72a0ca21cc0"}, "Hadiya (B082)": {"salt": "019aba3ba8728c6daafa8be714a0944c", "hash": "7825ac66b8ff8ec1ab3ea63949b1d74d33330205e310e9daf9c34a0de2529b51"}, "Ahmadi (B130)": {"salt": "d712521dcc8e003c7934f3f686b6b88e", "hash": "8ec68bfde36674320ef60b5be380649a3c8d3b25ca3d968ffe41d0ec4f8c242f"}, "Istrahat 1 (B014)": {"salt": "4b8b7b837ab353eb8bfcea4e14f21f0b", "hash": "00a0d991c252a9e0a91ce373b6d7df9eb940f6f2b402cf950d93c7623dfe3482"}, "Istrahat 2 (B015)": {"salt": "924f8acdb4926041c29413265a6017f2", "hash": "79b6b458cf7abc315325313a1737484027425535e66a54c6e63d8152442ab197"}, "Road 40 (B090)": {"salt": "d9e9f1172a85ba870981d6d3a912341e", "hash": "1efafa5493d27d25e707de120848154209de6e4370faf37896523b2715b84571"}, "Fahaheel (B124)": {"salt": "32f4ef6cf90f932f6e5c74a320539b2d", "hash": "4d8b25228031f9e1d73d82e4af70f2267c8d4669a16883e9466b019a33317029"}};
 
-async function pinOk(store,pin){
-  const rec=CONFIG.pinHashes[store]; if(!rec) return false;
-  const tries=[rec.salt+":"+pin, rec.salt+pin, pin+rec.salt, rec.salt+"-"+pin, pin+":"+rec.salt];
-  for(const t of tries){const h=hex(await crypto.subtle.digest("SHA-256",enc.encode(t))); if(h===rec.hash) return true;}
-  return false;
+/* ================================================================
+   DIRECT_FEED_URL — connected.
+   Published Google Sheet CSV feed (Timestamp, Encrypted Report).
+   Admin Login fetches it automatically on unlock and shows reports
+   directly — no CSV upload, no pasting. The feed contains ONLY
+   encrypted reports; decryption still happens locally with the
+   admin key.
+   ================================================================ */
+var DIRECT_FEED_URL = "https://docs.google.com/spreadsheets/d/1K1OA7LvyfE2YJKtldRQToEMsmKRNTz8lZH_6P5VocIY/export?format=csv";
+
+/* Locked-mailbox endpoint: receives ciphertext only, never plaintext. */
+var MAILBOX_URL = "https://docs.google.com/forms/d/e/1FAIpQLScswngde4A-DPsHJ10Bwp5m-n3SnNwdg_2yymyvAlDemiHBRA/formResponse";
+var MAILBOX_FIELD = "entry.1773170599";
+var ADMIN_BACKUP_STORAGE = "edsr_admin_backup_v1";
+var HISTORY_DAYS = 30;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function configReady(){
+  return !!(ADMIN_PUBLIC_KEY_JWK && STORE_LIST && STORE_LIST.length &&
+    STORE_LIST.every(function(name){ var h=STORE_PIN_HASHES[name]; return h && h.salt && h.hash; }));
 }
-async function storeLogin(){
-  const store=$("loginStore").value, pin=$("loginPin").value.trim();
-  if(!/^\d{4}$/.test(pin)){msg("loginMsg","Enter your 4-digit PIN.","err");return;}
-  if(!(await pinOk(store,pin))){msg("loginMsg","Wrong PIN. Please try again.","err");return;}
-  currentStore=store;$("f_store").value=store;$("reportStoreLabel").textContent="Store "+store+" · Fill today’s report";
-  show("reportForm");
+
+/* ---------- base64 / hex helpers ---------- */
+function bytesToB64(bytes){
+  var bin="", chunk=0x8000;
+  for(var i=0;i<bytes.length;i+=chunk){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+chunk)); }
+  return btoa(bin);
 }
-$("picInput").addEventListener("change",async e=>{
-  const file=e.target.files[0]; if(!file)return;
-  try{complaintPicture=await compressImage(file);
-    $("picPreview").innerHTML='<img class="pic" alt="Complaint picture preview"><button class="btn secondary" type="button" onclick="removePic()">Remove Picture</button>';
-    $("picPreview").querySelector("img").src=complaintPicture;
-  }catch(err){msg("formMsg","Could not read that picture. Try another one.","err");}
+function b64ToBytes(b64){
+  var bin=atob(String(b64).replace(/\s+/g,"")), out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
+function textToB64(text){ return bytesToB64(new TextEncoder().encode(text)); }
+function b64ToText(b64){ return new TextDecoder().decode(b64ToBytes(b64)); }
+function bytesToHex(bytes){
+  return Array.prototype.map.call(bytes, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+}
+function randomHex(n){ return bytesToHex(crypto.getRandomValues(new Uint8Array(n))); }
+
+/* Salted SHA-256 PIN hash. The plain PIN is never stored or sent. */
+function hasCrypto(){ return !!(window.crypto && crypto.subtle && crypto.getRandomValues); }
+var CRYPTO_MSG="This browser cannot do secure encryption here. Open the app from its https:// link (not as a downloaded file), then try again.";
+function pinHash(saltHex, pin){
+  if(!hasCrypto()) return Promise.reject(new Error(CRYPTO_MSG));
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(saltHex+":"+pin))
+    .then(function(buf){ return bytesToHex(new Uint8Array(buf)); });
+}
+function readFileText(file){
+  if(file.text) return file.text();
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){ resolve(String(r.result||"")); };
+    r.onerror=function(){ reject(new Error("file read failed")); };
+    r.readAsText(file);
+  });
+}
+function jwkToCode(jwk){ return "EDSR-PUB-v1." + textToB64(JSON.stringify(jwk)); }
+function importPublicKey(jwk){
+  if(!hasCrypto()) return Promise.reject(new Error(CRYPTO_MSG));
+  return crypto.subtle.importKey("jwk", jwk, {name:"RSA-OAEP", hash:"SHA-256"}, true, ["encrypt"]);
+}
+function fingerprintOf(publicKey){
+  return crypto.subtle.exportKey("spki", publicKey).then(function(spki){
+    return crypto.subtle.digest("SHA-256", spki);
+  }).then(function(hash){
+    var hex=bytesToHex(new Uint8Array(hash));
+    return hex.slice(0,32).replace(/(.{4})/g,"$1 ").trim().toUpperCase();
+  });
+}
+function copyText(text, statusEl, okMsg){
+  function done(){ if(statusEl) statusEl.textContent=okMsg; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  }else{ fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+function noteHTML(kind, title, body){
+  return '<div class="note '+kind+'"><strong>'+esc(title)+'</strong>'+esc(body)+'</div>';
+}
+
+/* ---------- screens ---------- */
+var screens=["home","store-login","store-report","store-success","admin-login","admin-setup","admin-view"];
+function showScreen(name){
+  screens.forEach(function(s){ $("screen-"+s).classList.toggle("active", s===name); });
+  window.scrollTo(0,0);
+}
+function goHome(){
+  $("login-pin").value="";
+  $("admin-pass").value="";
+  showScreen("home");
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-back-home]"), function(b){
+  b.addEventListener("click", goHome);
 });
-function removePic(){complaintPicture="";$("picInput").value="";$("picPreview").innerHTML="";}
-function compressImage(file){return new Promise((resolve,reject)=>{
-  const img=new Image();const url=URL.createObjectURL(file);
-  img.onload=()=>{let scale=Math.min(1,1280/Math.max(img.width,img.height));
-    const make=q=>{const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q);};
-    let out=make(.82);let q=.7;
-    while(out.length>950000&&q>.3){out=make(q);q-=.12;}
-    URL.revokeObjectURL(url);resolve(out);};
-  img.onerror=reject;img.src=url;});}
 
-async function encryptReport(report){
-  const pub=await crypto.subtle.importKey("jwk",CONFIG.publicKeyJwk,{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
-  const aes=await crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
-  const iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},aes,enc.encode(JSON.stringify(report)));
-  const rawAes=await crypto.subtle.exportKey("raw",aes);
-  const wrapped=await crypto.subtle.encrypt({name:"RSA-OAEP"},pub,rawAes);
-  return btoa(JSON.stringify({v:1,alg:"RSA-OAEP-3072+AES-256-GCM",wrappedKey:b64(wrapped),iv:b64(iv),ciphertext:b64(ct)}));
-}
-function num(id){const v=$(id).value.trim();return v===""?null:Number(v);}
-async function sendReport(){
-  const complaint=num("f_complaint")||0;
-  if(complaint>0&&!complaintPicture){msg("formMsg","Complaint picture is required. Tap Upload Complaint Picture.","err");return;}
-  if(complaint>0&&!$("f_reason").value.trim()){msg("formMsg","Complaint reason is required.","err");return;}
-  const report={date:$("f_date").value,storeName:currentStore,store:currentStore,
-    salesKD:num("f_sales"),grossSalesKD:num("f_gross"),diGcaPercent:num("f_di"),taGcaPercent:num("f_ta"),dtGcaPercent:num("f_dt"),
-    dtSosSeconds:num("f_sos"),hdTc:num("f_hd"),keetaTc:num("f_keeta"),complaintCount:complaint,cancellationCount:num("f_cancel")||0,
-    newPromoQuantity:num("f_promoQty"),newPromoKD:num("f_promoKd"),wastePercent:num("f_waste"),
-    complaintPicture:complaintPicture||"",complaintReason:$("f_reason").value.trim(),changeOfTheDay:$("f_change").value.trim(),
-    submittedAt:new Date().toISOString()};
-  $("sendBtn").disabled=true;$("sendBtn").textContent="Encrypting & Sending…";
-  try{
-    lastCipher=await encryptReport(report);
-    const body=new URLSearchParams();body.set(MAILBOX_FIELD,lastCipher);
-    await fetch(MAILBOX_URL,{method:"POST",mode:"no-cors",body});
-    $("sentInfo").textContent="Store "+currentStore+" report sent at "+new Date().toLocaleString()+". Only Admin can open it.";
-    show("sent");
-  }catch(e){msg("formMsg","Sending failed. Check internet and try again.","err");}
-  $("sendBtn").disabled=false;$("sendBtn").textContent="🔐 Encrypt & Send Report";
-}
-async function copyCipher(){try{await navigator.clipboard.writeText(lastCipher);alert("Encrypted report copied.");}catch(e){prompt("Copy encrypted report:",lastCipher);}}
-function logout(){currentStore=null;adminPrivateKey=null;decryptedReports=[];$("loginPin").value="";$("adminPass").value="";show("home");}
+/* ---------- store login ---------- */
+var currentStore=null;
+var storePublicKey=null;
 
-/* Admin key backup: PBKDF2 + AES-GCM wrapping the private JWK */
-async function deriveKey(pass,salt,iterations){
-  const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
-}
-async function makeBackup(privateJwk,pass){
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iterations=310000;
-  const key=await deriveKey(pass,salt,iterations);
-  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(privateJwk)));
-  return {v:1,type:"edsr-private-key-backup",kdf:"PBKDF2-SHA256",iterations,salt:b64(salt),iv:b64(iv),ciphertext:b64(ct)};
-}
-function findBackup(obj){
-  if(!obj||typeof obj!=="object")return null;
-  if(obj.kty==="RSA"&&obj.d)return {plainJwk:obj};
-  const salt=obj.salt,iv=obj.iv||obj.nonce,ct=obj.ciphertext||obj.data||obj.encryptedPrivateKey||obj.encrypted;
-  if(salt&&iv&&ct)return {salt,iv,ciphertext:ct,iterations:obj.iterations||obj.iterationCount||310000};
-  for(const v of Object.values(obj)){const f=findBackup(v);if(f)return f;}
-  return null;
-}
-async function unlockBackup(backup,pass){
-  const f=findBackup(backup); if(!f)throw new Error("Backup format not recognised");
-  let jwk=f.plainJwk;
-  if(!jwk){
-    let lastErr;
-    for(const iterations of [...new Set([f.iterations,310000,210000,600000,100000])]){
-      try{const key=await deriveKey(pass,unb64(f.salt),iterations);
-        const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(f.iv)},key,unb64(f.ciphertext));
-        const text=dec.decode(pt);
-        try{jwk=JSON.parse(text);}catch(e){jwk=JSON.parse(dec.decode(unb64(text.trim())));}
-        if(jwk.privateKeyJwk)jwk=jwk.privateKeyJwk;
-        break;
-      }catch(e){lastErr=e;}
-    }
-    if(!jwk)throw lastErr||new Error("Wrong passphrase");
+function populateStoreSelect(){
+  var ready=configReady();
+  if(ready){
+    var nr=$("store-not-ready");
+    if(nr && nr.parentNode) nr.parentNode.removeChild(nr);
+    $("store-login-card").hidden=false;
+    var sel=$("login-store");
+    sel.innerHTML='<option value="">— Select your store —</option>'+STORE_LIST.map(function(name){
+      return '<option value="'+esc(name)+'">'+esc(name)+'</option>';
+    }).join("");
+  }else{
+    $("store-login-card").hidden=true;
   }
-  return crypto.subtle.importKey("jwk",jwk,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);
+  return ready;
 }
-$("backupInput").addEventListener("change",async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{const text=await file.text();JSON.parse(text);localStorage.setItem("edsr_admin_backup",text);
-    msg("adminMsg","Backup imported. Now enter your passphrase and tap Unlock.","ok");
-  }catch(err){msg("adminMsg","That backup file could not be read.","err");}
+populateStoreSelect();
+/* One-tap store login: PIN is shown on the button; tapping verifies it
+   against the salted hash and opens that store's locked report form. */
+Array.prototype.forEach.call(document.querySelectorAll(".storebtn"), function(btn){
+  btn.addEventListener("click", function(){
+    var store=btn.getAttribute("data-store");
+    var pin=btn.getAttribute("data-pin");
+    var msg=$("home-message");
+    if(!configReady() || !STORE_PIN_HASHES[store]){
+      msg.innerHTML=noteHTML("err","Store not ready","Please ask your admin to check the app setup.");
+      return;
+    }
+    if(!hasCrypto()){
+      msg.innerHTML=noteHTML("err","Cannot log in in this browser",CRYPTO_MSG);
+      return;
+    }
+    btn.disabled=true;
+    msg.innerHTML=noteHTML("info","Opening "+store+"…","Logging you in — no typing needed.");
+    pinHash(STORE_PIN_HASHES[store].salt, pin).then(function(hash){
+      if(hash!==STORE_PIN_HASHES[store].hash) throw new Error("PIN check failed for "+store+".");
+      return importPublicKey(ADMIN_PUBLIC_KEY_JWK);
+    }).then(function(key){
+      storePublicKey=key;
+      currentStore=store;
+      btn.disabled=false;
+      msg.innerHTML="";
+      openStoreReport();
+    }).catch(function(err){
+      btn.disabled=false;
+      msg.innerHTML=noteHTML("err","Could not open "+store,(err&&err.message)?err.message:"Please tap your store again.");
+    });
+  });
 });
-function showAdmin(){show("adminLogin");
-  if(!localStorage.getItem("edsr_admin_backup"))msg("adminMsg","On this device, first import your private-key backup file below, then enter your passphrase.","warn");
+$("btn-show-pin").addEventListener("click", function(){
+  var show=$("login-pin").type==="password";
+  $("login-pin").type=show?"text":"password";
+  this.textContent=show?"Hide PIN":"Show PIN";
+  this.setAttribute("aria-pressed", show?"true":"false");
+  $("login-pin").focus();
+});
+$("login-store").addEventListener("change", function(){
+  $("store-login-message").innerHTML="";
+  if(this.value) $("login-pin").focus();
+});
+$("login-pin").addEventListener("input", function(){
+  this.value=this.value.replace(/\s+/g,"").slice(0,8);
+});
+$("login-pin").addEventListener("keydown", function(ev){
+  if(ev.key==="Enter"){ ev.preventDefault(); $("btn-store-login").click(); }
+});
+$("btn-store-login").addEventListener("click", function(){
+  var msg=$("store-login-message");
+  var store=$("login-store").value;
+  var pin=$("login-pin").value.trim();
+  if(!configReady()){
+    msg.innerHTML=noteHTML("warn","Admin setup not finished yet","Please ask your admin to finish setup first.");
+    return;
+  }
+  if(!store){
+    msg.innerHTML=noteHTML("err","Select your store first","Tap the store list and choose your own store, then enter its PIN.");
+    $("login-store").focus();
+    return;
+  }
+  if(/[A-Za-z]/.test(pin)){
+    msg.innerHTML=noteHTML("err","That looks like a store code, not a PIN","Do not type the code (like B036). Your PIN is 4 numbers only, given by your admin.");
+    $("login-pin").value=""; $("login-pin").focus();
+    return;
+  }
+  if(!/^\d{4}$/.test(pin)){
+    msg.innerHTML=noteHTML("err","Enter your 4-digit PIN","The PIN must be exactly 4 numbers.");
+    $("login-pin").focus();
+    return;
+  }
+  if(!hasCrypto()){
+    msg.innerHTML=noteHTML("err","Cannot log in in this browser",CRYPTO_MSG);
+    return;
+  }
+  var entry=STORE_PIN_HASHES[store];
+  var btn=$("btn-store-login");
+  btn.disabled=true; btn.textContent="Checking…";
+  pinHash(entry.salt, pin).then(function(hash){
+    if(hash!==entry.hash){
+      msg.innerHTML=noteHTML("err","Wrong PIN for "+store,"Check you selected your own store and typed that store\u2019s 4-number PIN (not the B-code). Ask your admin if you forgot it.");
+      $("login-pin").value=""; $("login-pin").focus();
+      btn.disabled=false; btn.textContent="Login";
+      return;
+    }
+    return importPublicKey(ADMIN_PUBLIC_KEY_JWK).then(function(key){
+      storePublicKey=key;
+      currentStore=store;
+      $("login-pin").value="";
+      msg.innerHTML="";
+      btn.disabled=false; btn.textContent="Login";
+      openStoreReport();
+    });
+  }).catch(function(err){
+    msg.innerHTML=noteHTML("err","Login failed",(err&&err.message)?err.message:"Please try again.");
+    btn.disabled=false; btn.textContent="Login";
+  });
+});
+function openStoreReport(){
+  $("store-who").textContent=currentStore;
+  $("f-store").value=currentStore;
+  $("f-date").value=todayLocal();
+  $("store-message").innerHTML="";
+  showScreen("store-report");
 }
-async function adminUnlock(){
-  const pass=$("adminPass").value;
-  const raw=localStorage.getItem("edsr_admin_backup");
-  if(!raw){msg("adminMsg","Import your private-key backup file first.","err");return;}
-  if(!pass){msg("adminMsg","Enter your passphrase.","err");return;}
-  try{adminPrivateKey=await unlockBackup(JSON.parse(raw),pass);show("adminView");await loadReports();}
-  catch(e){msg("adminMsg","Wrong passphrase or backup file.","err");}
+function storeLogout(){
+  currentStore=null; storePublicKey=null;
+  $("report-form").reset();
+  clearPicture();
+  $("cipher-text").value="";
+  goHome();
 }
-async function adminSetup(){
-  const pass=$("setupPass").value;
-  const lines=$("setupStores").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  if(pass.length<8){msg("setupMsg","Passphrase must be at least 8 characters.","err");return;}
-  if(!lines.length){msg("setupMsg","Add at least one store as StoreName:PIN.","err");return;}
-  try{
-    const pair=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]);
-    const pub=await crypto.subtle.exportKey("jwk",pair.publicKey);
-    const priv=await crypto.subtle.exportKey("jwk",pair.privateKey);
-    const backup=await makeBackup(priv,pass);
-    localStorage.setItem("edsr_admin_backup",JSON.stringify(backup));
-    const stores=[],pinHashes={};
-    for(const line of lines){const [name,pin]=line.split(":").map(s=>s.trim());
-      const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
-      pinHashes[name]={salt,hash:hex(await crypto.subtle.digest("SHA-256",enc.encode(salt+":"+pin)))};
-      stores.push(name);}
-    const setup={v:1,type:"edsr-setup",publicKeyJwk:pub,stores,pinHashes};
-    const code="EDSR-SETUP-v1."+btoa(JSON.stringify(setup));
-    const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="edsr-admin-private-key-backup.json";a.click();
-    $("setupOut").innerHTML="<p><b>Backup downloaded. Keep it safe — losing it and your passphrase means reports cannot be recovered.</b></p><p>Send this Setup Code to Muse to embed:</p><pre>"+esc(code)+"</pre>";
-    msg("setupMsg","Setup created.","ok");
-  }catch(e){msg("setupMsg","Setup failed: "+e.message,"err");}
+$("btn-store-logout").addEventListener("click", storeLogout);
+$("btn-success-logout").addEventListener("click", storeLogout);
+$("btn-send-another").addEventListener("click", function(){
+  var keepStore=currentStore;
+  $("report-form").reset();
+  clearPicture();
+  currentStore=keepStore;
+  openStoreReport();
+});
+
+/* ---------- admin entry: setup, import, or passphrase ---------- */
+function storedAdminBackup(){
+  try{ return localStorage.getItem(ADMIN_BACKUP_STORAGE) || ""; }catch(e){ return ""; }
+}
+function refreshAdminDeviceStatus(){
+  var has=!!storedAdminBackup();
+  $("admin-device-status").innerHTML=has
+    ? noteHTML("ok","Admin key found on this device","Enter your passphrase and tap Unlock.")
+    : noteHTML("warn","No admin key on this device yet","Passphrase alone cannot unlock here. Open \u201cNew device? Import your backup file\u201d below, choose your backup file, enter the same passphrase, then tap Import backup & unlock.");
+  $("admin-import-details").open=!has;
+  return has;
+}
+$("btn-show-admin-pass").addEventListener("click", function(){
+  var show=$("admin-pass").type==="password";
+  $("admin-pass").type=show?"text":"password";
+  this.textContent=show?"Hide passphrase":"Show passphrase";
+  this.setAttribute("aria-pressed", show?"true":"false");
+  $("admin-pass").focus();
+});
+/* One-tap Admin: auto-unlock the embedded encrypted private key with the
+   Admin passphrase in code — no typing, no backup import. Anyone with
+   this link can therefore open Admin (labelled on the opening screen). */
+$("btn-go-admin").addEventListener("click", function(){
+  var btn=$("btn-go-admin");
+  var msg=$("home-message");
+  if(!hasCrypto()){
+    msg.innerHTML=noteHTML("err","Cannot open Admin in this browser",CRYPTO_MSG);
+    return;
+  }
+  btn.disabled=true;
+  $("admin-btn-desc").textContent="Opening Admin…";
+  msg.innerHTML=noteHTML("info","Opening Admin…","Unlocking automatically — no passphrase needed.");
+  unlockWithBackup(JSON.stringify(ADMIN_EMBEDDED_BACKUP), ADMIN_AUTO_PASSPHRASE).then(function(){
+    btn.disabled=false;
+    $("admin-btn-desc").textContent="Tap to open all store reports — no passphrase";
+    msg.innerHTML="";
+    showScreen("admin-view");
+    initAdminView();
+  }).catch(function(err){
+    btn.disabled=false;
+    $("admin-btn-desc").textContent="Tap to open all store reports — no passphrase";
+    adminPrivateKey=null;
+    msg.innerHTML=noteHTML("err","Could not open Admin",(err&&err.message)?err.message:"Please tap Admin again.");
+  });
+});
+$("btn-go-setup").addEventListener("click", function(){ showScreen("admin-setup"); });
+$("btn-setup-to-login").addEventListener("click", function(){
+  refreshAdminDeviceStatus();
+  showScreen("admin-login");
+});
+
+
+/* ---------- admin setup ---------- */
+var generated=null;        /* {publicKey, privateKey, publicJwk, fingerprint} */
+var backupDownloaded=false;
+
+function markStep(n, done, statusText){
+  $("step"+n).classList.toggle("done", !!done);
+  if(statusText!==undefined) $("step"+n+"-status").textContent=statusText;
+}
+function passphraseOK(){
+  var p=$("setup-pass").value, p2=$("setup-pass2").value;
+  if(p.length<10) return "Passphrase must be at least 10 characters.";
+  if(p!==p2) return "Passphrases do not match. Type the same passphrase twice.";
+  return "";
+}
+function refreshStep1(){
+  var err=passphraseOK();
+  var started=$("setup-pass").value.length>0;
+  markStep(1, !err, !err ? "✅ Passphrase ready. Remember it — you need it for every Admin Login."
+                         : (started ? err : ""));
+  if(err && backupDownloaded){ backupDownloaded=false; markStep(4,false,"Passphrase changed — download the backup again."); invalidateSetupCode(); }
+}
+$("setup-pass").addEventListener("input", refreshStep1);
+$("setup-pass2").addEventListener("input", refreshStep1);
+
+$("btn-generate").addEventListener("click", function(){
+  var btn=$("btn-generate");
+  if(!hasCrypto()){ markStep(2,false,CRYPTO_MSG); return; }
+  btn.disabled=true;
+  markStep(2,false,"Generating strong keys in this browser…");
+  crypto.subtle.generateKey(
+    {name:"RSA-OAEP", modulusLength:3072, publicExponent:new Uint8Array([1,0,1]), hash:"SHA-256"},
+    true, ["encrypt","decrypt"]
+  ).then(function(pair){
+    return Promise.all([
+      crypto.subtle.exportKey("jwk", pair.publicKey),
+      fingerprintOf(pair.publicKey)
+    ]).then(function(res){
+      generated={publicKey:pair.publicKey, privateKey:pair.privateKey, publicJwk:res[0], fingerprint:res[1]};
+      $("public-fingerprint").textContent=res[1];
+      $("fingerprint-wrap").hidden=false;
+      backupDownloaded=false;
+      markStep(4,false,"");
+      invalidateSetupCode();
+      markStep(2,true,"✅ Keys created. Now add your stores below.");
+      btn.disabled=false;
+      btn.textContent="Generate new keys again";
+    });
+  }).catch(function(err){
+    markStep(2,false,"Key generation failed on this browser: "+err.message);
+    btn.disabled=false;
+  });
+});
+
+/* store rows */
+function addStoreRow(name, pin){
+  var row=document.createElement("div");
+  row.className="storerow";
+  row.innerHTML=
+    '<input type="text" class="store-name" placeholder="Store name / number" autocomplete="off" aria-label="Store name">'+
+    '<input type="text" class="store-pin pin" placeholder="PIN" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4-digit store PIN">'+
+    '<button type="button" class="rowdel" aria-label="Remove this store">✕</button>';
+  row.querySelector(".store-name").value=name||"";
+  row.querySelector(".store-pin").value=pin||"";
+  row.querySelector(".store-pin").addEventListener("input", function(){
+    this.value=this.value.replace(/\D/g,"").slice(0,4);
+    refreshStep3();
+  });
+  row.querySelector(".store-name").addEventListener("input", refreshStep3);
+  row.querySelector(".rowdel").addEventListener("click", function(){
+    row.parentNode.removeChild(row);
+    if(!$("store-rows").children.length) addStoreRow("","");
+    refreshStep3();
+  });
+  $("store-rows").appendChild(row);
+  return row;
+}
+$("btn-add-store").addEventListener("click", function(){
+  var row=addStoreRow("","");
+  row.querySelector(".store-name").focus();
+  refreshStep3();
+});
+function readStores(){
+  var stores=[], seen={}, error="";
+  Array.prototype.forEach.call($("store-rows").children, function(row){
+    var name=row.querySelector(".store-name").value.trim();
+    var pin=row.querySelector(".store-pin").value.trim();
+    if(!name && !pin) return; /* blank row: ignore */
+    if(!name) error="Every store needs a name.";
+    else if(!/^\d{4}$/.test(pin)) error="Store \""+name+"\" needs a 4-digit PIN.";
+    else if(seen[name.toLowerCase()]) error="Store name \""+name+"\" is used twice. Each store name must be different.";
+    else { seen[name.toLowerCase()]=true; stores.push({name:name, pin:pin}); }
+  });
+  if(!error && !stores.length) error="Add at least one store with a 4-digit PIN.";
+  return {stores:stores, error:error};
+}
+function refreshStep3(){
+  var r=readStores();
+  markStep(3, !r.error, r.error ? r.error : "✅ "+r.stores.length+" store(s) ready.");
+  invalidateSetupCode();
+}
+addStoreRow("",""); addStoreRow("",""); addStoreRow("","");
+markStep(3,false,"");
+
+/* encrypted private-key backup (file + saved on this device) */
+function makeEncryptedBackup(pass){
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var iterations=310000;
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"])
+  .then(function(base){
+    return crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt:salt, iterations:iterations, hash:"SHA-256"},
+      base, {name:"AES-GCM", length:256}, false, ["encrypt"]);
+  }).then(function(aesKey){
+    return crypto.subtle.exportKey("pkcs8", generated.privateKey).then(function(pkcs8){
+      return crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, aesKey, pkcs8);
+    });
+  }).then(function(cipher){
+    return {
+      type:"encrypted-daily-store-report-private-key", v:1,
+      createdAt:new Date().toISOString(),
+      fingerprint:generated.fingerprint,
+      publicKeyCode:jwkToCode(generated.publicJwk),
+      kdf:{name:"PBKDF2", hash:"SHA-256", iterations:iterations, salt:bytesToB64(salt)},
+      cipher:{name:"AES-GCM", iv:bytesToB64(iv)},
+      ciphertext:bytesToB64(new Uint8Array(cipher))
+    };
+  });
+}
+$("btn-download-backup").addEventListener("click", function(){
+  var err=passphraseOK();
+  if(err){ markStep(1,false,err); $("setup-pass").focus(); window.scrollTo(0,0); return; }
+  if(!generated){ markStep(2,false,"Generate your keys first (step 2)."); return; }
+  markStep(4,false,"Locking your private key…");
+  makeEncryptedBackup($("setup-pass").value).then(function(backup){
+    var text=JSON.stringify(backup,null,2);
+    try{ localStorage.setItem(ADMIN_BACKUP_STORAGE, text); }catch(e){}
+    var blob=new Blob([text], {type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="daily-store-report-private-key-backup.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    backupDownloaded=true;
+    markStep(4,true,"✅ Backup downloaded and saved encrypted on this device. Keep the file safe in two places.");
+  }).catch(function(e){ markStep(4,false,"Could not create the backup: "+e.message); });
+});
+
+/* one copyable Setup Code: public key + store names + salted PIN hashes */
+function invalidateSetupCode(){
+  if(!$("setup-code-wrap").hidden){
+    $("setup-code-wrap").hidden=true;
+    $("setup-code").value="";
+    markStep(5,false,"Something changed — create the Setup Code again.");
+  }
+}
+$("btn-make-setup-code").addEventListener("click", function(){
+  var err=passphraseOK();
+  if(err){ markStep(1,false,err); $("setup-pass").focus(); window.scrollTo(0,0); return; }
+  if(!generated){ markStep(2,false,"Generate your keys first (step 2)."); return; }
+  var r=readStores();
+  if(r.error){ markStep(3,false,r.error); return; }
+  if(!backupDownloaded){ markStep(4,false,"Download your private-key backup first (step 4)."); return; }
+  markStep(5,false,"Making your Setup Code…");
+  var hashes={}, chain=Promise.resolve();
+  r.stores.forEach(function(s){
+    chain=chain.then(function(){
+      var salt=randomHex(16);
+      return pinHash(salt, s.pin).then(function(hash){
+        hashes[s.name]={salt:salt, hash:hash};
+      });
+    });
+  });
+  chain.then(function(){
+    var payload={
+      v:1, type:"edsr-setup",
+      publicKeyJwk:generated.publicJwk,
+      fingerprint:generated.fingerprint,
+      stores:r.stores.map(function(s){ return s.name; }),
+      pinHashes:hashes
+    };
+    $("setup-code").value="EDSR-SETUP-v1."+textToB64(JSON.stringify(payload));
+    $("setup-code-wrap").hidden=false;
+    markStep(5,true,"✅ Setup Code ready. Copy it and send it to Muse in chat.");
+    $("setup-code").scrollIntoView({behavior:"smooth", block:"center"});
+  }).catch(function(e){ markStep(5,false,"Could not make the Setup Code: "+e.message); });
+});
+$("btn-copy-setup-code").addEventListener("click", function(){
+  copyText($("setup-code").value, $("copy-setup-status"),
+    "✅ Copied. Now paste it to Muse in chat and ask to embed it in the app.");
+});
+
+/* ---------- store report form ---------- */
+function todayLocal(){
+  var d=new Date();
+  return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+}
+$("f-date").value=todayLocal();
+
+var complaintImageDataUrl="";
+function complaintCount(){ var v=parseInt($("f-complaint").value,10); return isNaN(v)?0:v; }
+function refreshComplaintNote(){
+  var n=complaintCount();
+  $("complaint-required-note").innerHTML = n>0
+    ? "<strong>Complaint count is "+n+" — a picture AND the reason below are required before you can send.</strong>"
+    : "If Complaint count is above 0, a picture <strong>and</strong> the reason are required.";
+  $("complaint-box").style.borderColor = n>0 ? "var(--amber-line)" : "";
+}
+$("f-complaint").addEventListener("input", refreshComplaintNote);
+refreshComplaintNote();
+
+/* big upload button opens camera / gallery on iOS and Android */
+$("btn-upload-pic").addEventListener("click", function(){ $("f-pic").click(); });
+$("btn-replace-pic").addEventListener("click", function(){ $("f-pic").click(); });
+function clearPicture(){
+  complaintImageDataUrl="";
+  $("f-pic").value="";
+  $("pic-preview").removeAttribute("src");
+  $("pic-preview-wrap").hidden=true;
+  $("pic-status").textContent="";
+  $("btn-upload-pic").textContent="📷 Upload Complaint Picture";
+}
+$("btn-remove-pic").addEventListener("click", clearPicture);
+$("f-pic").addEventListener("change", function(){
+  var file=$("f-pic").files && $("f-pic").files[0];
+  if(!file) return;
+  $("pic-status").textContent="Preparing picture…";
+  $("pic-preview-wrap").hidden=false;
+  compressImage(file).then(function(dataUrl){
+    complaintImageDataUrl=dataUrl;
+    $("pic-preview").src=dataUrl;
+    var kb=Math.round(dataUrl.length*3/4/1024);
+    $("pic-status").textContent="✅ Picture ready ("+kb+" KB, shrunk on this phone). It will be encrypted inside the report.";
+    $("btn-upload-pic").textContent="📷 Change Complaint Picture";
+  }).catch(function(){
+    if(/^image\/(jpeg|png|webp)$/.test(file.type||"") && file.size<=900*1024 && window.FileReader){
+      var r=new FileReader();
+      r.onload=function(){
+        complaintImageDataUrl=String(r.result||"");
+        $("pic-preview").src=complaintImageDataUrl;
+        $("pic-preview-wrap").hidden=false;
+        $("pic-status").textContent="✅ Picture ready. It will be encrypted inside the report.";
+        $("btn-upload-pic").textContent="📷 Change Complaint Picture";
+      };
+      r.onerror=function(){
+        clearPicture(); $("pic-preview-wrap").hidden=false;
+        $("pic-status").textContent="That picture could not be read. Please tap the button and try another picture.";
+      };
+      r.readAsDataURL(file);
+      return;
+    }
+    clearPicture();
+    $("pic-preview-wrap").hidden=false;
+    $("pic-status").textContent="That picture could not be read. Please tap the button and try another picture, or take a screenshot of it and upload the screenshot.";
+  });
+});
+function compressImage(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var maxDim=1600;
+      var scale=Math.min(1, maxDim/Math.max(img.naturalWidth,img.naturalHeight));
+      var targetBytes=700*1024;
+      function attempt(w,h,quality){
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(w)); canvas.height=Math.max(1,Math.round(h));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL("image/jpeg",quality);
+      }
+      var w=img.naturalWidth*scale, h=img.naturalHeight*scale, quality=0.82;
+      var out=attempt(w,h,quality);
+      while(out.length*3/4>targetBytes && (quality>0.35 || w>480)){
+        if(quality>0.35) quality-=0.12; else { w*=0.8; h*=0.8; }
+        out=attempt(w,h,Math.max(quality,0.3));
+      }
+      resolve(out);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("image load failed")); };
+    img.src=url;
+  });
 }
 
-/* Admin direct feed */
-function parseCsv(text){
-  const rows=[];let row=[],cell="",q=false;
-  for(let i=0;i<text.length;i++){const c=text[i];
-    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
-    else if(c==='"')q=true;
-    else if(c===","){row.push(cell);cell="";}
-    else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}
-    else if(c!=="\r")cell+=c;}
-  if(cell||row.length){row.push(cell);rows.push(row);}
+function num(id){ var v=parseFloat($(id).value); return isNaN(v)?null:v; }
+function intNum(id){ var v=parseInt($(id).value,10); return isNaN(v)?null:v; }
+function storeMessage(kind, title, body){
+  $("store-message").innerHTML=noteHTML(kind,title,body);
+}
+
+$("report-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var btn=$("btn-send");
+  if(!currentStore || !storePublicKey){
+    storeMessage("err","Please log in again.","Tap Logout, then tap your store button again.");
+    return;
+  }
+  var report={
+    v:1,
+    date:$("f-date").value,
+    storeName:currentStore,
+    salesKD:num("f-sales"), grossSalesKD:num("f-gross"),
+    diGca:num("f-di"), taGca:num("f-ta"), dtGca:num("f-dt"),
+    dtSosSeconds:intNum("f-sos"),
+    hdTc:intNum("f-hd"), keetaTc:intNum("f-keeta"),
+    complaintCount:intNum("f-complaint"), cancellationCount:intNum("f-cancel"),
+    newPromoQty:intNum("f-promo-qty"), newPromoKD:num("f-promo-kd"),
+    wastePct:num("f-waste"),
+    complaintReason:$("f-reason").value.trim(),
+    complaintPicture:complaintImageDataUrl||"",
+    changeOfDay:$("f-change").value.trim(),
+    submittedAt:new Date().toISOString()
+  };
+  var required=[["date","Date","f-date"],["salesKD","Sales by KD","f-sales"],["grossSalesKD","Gross sales by KD","f-gross"],
+    ["diGca","DI GCA %","f-di"],["taGca","TA GCA %","f-ta"],["dtGca","DT GCA %","f-dt"],["dtSosSeconds","DT SOS","f-sos"],
+    ["hdTc","HD TC","f-hd"],["keetaTc","Keeta TC","f-keeta"],["complaintCount","Complaint count","f-complaint"],
+    ["cancellationCount","Cancellation count","f-cancel"],
+    ["newPromoQty","New promo quantity","f-promo-qty"],["newPromoKD","New promo by KD","f-promo-kd"],["wastePct","Waste %","f-waste"]];
+  for(var i=0;i<required.length;i++){
+    var v=report[required[i][0]];
+    if(v===""||v===null||v===undefined||(typeof v==="number"&&v<0)){
+      storeMessage("err","Please fill: "+required[i][1],"All daily numbers are required and cannot be negative.");
+      $(required[i][2]).focus();
+      $(required[i][2]).scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+  }
+  if(report.wastePct>100){
+    storeMessage("err","Waste % cannot be more than 100.","Please check the waste percentage.");
+    $("f-waste").focus();
+    return;
+  }
+  if(report.complaintCount>0){
+    if(!report.complaintPicture){
+      storeMessage("err","📷 Complaint picture is required.","Complaint count is "+report.complaintCount+", so you must upload a complaint picture before sending. Tap the big Upload Complaint Picture button.");
+      $("complaint-box").scrollIntoView({behavior:"smooth", block:"center"});
+      $("btn-upload-pic").focus();
+      return;
+    }
+    if(!report.complaintReason){
+      storeMessage("err","Complaint reason is required.","Complaint count is "+report.complaintCount+", so please write the reason for the complaint before sending.");
+      $("f-reason").focus();
+      $("f-reason").scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+  }else{
+    report.complaintReason=""; report.complaintPicture="";
+  }
+
+  btn.disabled=true;
+  btn.textContent="🔒 Encrypting & sending…";
+  storeMessage("info","Encrypting on this phone…","Locking the report for Admin.");
+  encryptReport(report).then(function(payload){
+    $("cipher-text").value=payload;
+    var body=new URLSearchParams();
+    body.set(MAILBOX_FIELD, payload);
+    return fetch(MAILBOX_URL, {method:"POST", mode:"no-cors", body:body}).then(function(){
+      $("success-text").textContent="Your report for "+report.storeName+" ("+report.date+") was locked on this phone and sent at "+
+        new Date().toLocaleTimeString()+". Admin can open it from the Admin button.";
+      btn.disabled=false;
+      btn.textContent="🔒 Encrypt & send report";
+      showScreen("store-success");
+    });
+  }).catch(function(err){
+    storeMessage("err","Sending failed.","Check your internet connection and tap send again. If it still fails, copy the locked report below and send it to your admin. ("+err.message+")");
+    if($("cipher-text").value){
+      $("send-backup-text").value=$("cipher-text").value;
+      $("send-backup-wrap").hidden=false;
+    }
+    btn.disabled=false;
+    btn.textContent="🔒 Encrypt & send report";
+  });
+});
+$("btn-copy-send-backup").addEventListener("click", function(){
+  copyText($("send-backup-text").value, $("copy-send-backup-status"), "✅ Locked report copied. Send it to your admin.");
+});
+$("btn-copy-cipher").addEventListener("click", function(){
+  copyText($("cipher-text").value, $("copy-cipher-status"), "✅ Encrypted report copied. Send this locked text to your admin.");
+});
+
+/* Hybrid encryption: AES-GCM-256 for the report, RSA-OAEP wraps the AES key.
+   Payload = base64(JSON {v, wrappedKey, iv, ciphertext}). Nothing readable outside. */
+function encryptReport(report){
+  if(!hasCrypto()) return Promise.reject(new Error(CRYPTO_MSG));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.generateKey({name:"AES-GCM", length:256}, true, ["encrypt","decrypt"])
+  .then(function(aesKey){
+    return Promise.all([
+      crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, aesKey, new TextEncoder().encode(JSON.stringify(report))),
+      crypto.subtle.exportKey("raw", aesKey)
+    ]);
+  }).then(function(res){
+    return crypto.subtle.encrypt({name:"RSA-OAEP"}, storePublicKey, res[1]).then(function(wrapped){
+      var payload={v:1, alg:"RSA-OAEP-3072+AES-256-GCM",
+        wrappedKey:bytesToB64(new Uint8Array(wrapped)),
+        iv:bytesToB64(iv),
+        ciphertext:bytesToB64(new Uint8Array(res[0]))};
+      return textToB64(JSON.stringify(payload));
+    });
+  });
+}
+
+/* ---------- admin login: unlock private key ---------- */
+var adminPrivateKey=null;
+var backupFileText="";
+$("admin-backup-file").addEventListener("change", function(){
+  var f=$("admin-backup-file").files && $("admin-backup-file").files[0];
+  backupFileText="";
+  if(!f) return;
+  readFileText(f).then(function(t){
+    backupFileText=t;
+    $("admin-login-message").innerHTML=noteHTML("info","Backup file loaded","Enter your passphrase above, then tap Import backup & unlock.");
+  });
+});
+function unlockWithBackup(text, pass){
+  if(!hasCrypto()) return Promise.reject(new Error(CRYPTO_MSG));
+  var backup;
+  try{ backup=JSON.parse(text); }catch(e){ return Promise.reject(new Error("That backup could not be read. Please use the backup file from Admin Setup.")); }
+  if(backup.type!=="encrypted-daily-store-report-private-key" || !backup.ciphertext){
+    return Promise.reject(new Error("That is not a Daily Store Report private-key backup."));
+  }
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"])
+  .then(function(base){
+    return crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt:b64ToBytes(backup.kdf.salt), iterations:backup.kdf.iterations, hash:"SHA-256"},
+      base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  }).then(function(aesKey){
+    return crypto.subtle.decrypt({name:"AES-GCM", iv:b64ToBytes(backup.cipher.iv)}, aesKey, b64ToBytes(backup.ciphertext));
+  }).then(function(pkcs8){
+    return crypto.subtle.importKey("pkcs8", pkcs8, {name:"RSA-OAEP", hash:"SHA-256"}, false, ["decrypt"]);
+  }).then(function(key){
+    adminPrivateKey=key;
+    return backup;
+  });
+}
+function adminUnlockFlow(text, saveToDevice){
+  var msg=$("admin-login-message");
+  var pass=$("admin-pass").value;
+  if(!text){
+    msg.innerHTML=noteHTML("err","No backup found on this device","Open “New device? Import your backup file” below, or do Admin Setup first.");
+    $("admin-import-details").open=true;
+    return;
+  }
+  if(!pass){
+    msg.innerHTML=noteHTML("err","Enter your passphrase","Type the passphrase you created in Admin Setup.");
+    $("admin-pass").focus();
+    return;
+  }
+  if(!hasCrypto()){
+    msg.innerHTML=noteHTML("err","Cannot unlock in this browser",CRYPTO_MSG);
+    return;
+  }
+  msg.innerHTML=noteHTML("info","Unlocking…","Checking your passphrase on this device.");
+  var unlockBtn=$("btn-admin-unlock"), importBtn=$("btn-admin-import");
+  unlockBtn.disabled=true; importBtn.disabled=true;
+  function restoreBtns(){ unlockBtn.disabled=false; importBtn.disabled=false; }
+  var attempt=unlockWithBackup(text, pass);
+  if(pass.trim()!==pass){
+    attempt=attempt.catch(function(){ return unlockWithBackup(text, pass.trim()); });
+  }
+  attempt.then(function(){
+    restoreBtns();
+    if(saveToDevice){ try{ localStorage.setItem(ADMIN_BACKUP_STORAGE, text); }catch(e){} refreshAdminDeviceStatus(); }
+    $("admin-pass").value="";
+    msg.innerHTML="";
+    showScreen("admin-view");
+    initAdminView();
+  }).catch(function(err){
+    restoreBtns();
+    adminPrivateKey=null;
+    msg.innerHTML=noteHTML("err","Could not unlock", err && err.message && (err.message.indexOf("backup")>-1 || err.message===CRYPTO_MSG)
+      ? err.message
+      : "Wrong passphrase or wrong backup file. Use the original passphrase from Admin Setup (at least 10 characters) with its backup file. Tap Show passphrase to check what you typed.");
+  });
+}
+$("btn-admin-unlock").addEventListener("click", function(){
+  adminUnlockFlow(storedAdminBackup(), false);
+});
+$("btn-admin-import").addEventListener("click", function(){
+  adminUnlockFlow((backupFileText || $("admin-backup-paste").value || "").trim(), true);
+});
+$("admin-pass").addEventListener("keydown", function(ev){
+  if(ev.key==="Enter"){ ev.preventDefault(); $("btn-admin-unlock").click(); }
+});
+$("btn-admin-logout").addEventListener("click", function(){
+  adminPrivateKey=null;
+  allReports=[]; csvFileText="";
+  $("admin-paste").value=""; $("admin-csv-file").value="";
+  $("results-card").hidden=true;
+  $("summary-cards").innerHTML=""; $("stats").innerHTML="";
+  $("results-cards").innerHTML=""; $("results-table-wrap").innerHTML="";
+  $("decrypt-status").textContent="";
+  $("feed-status").textContent=""; $("feed-updated").textContent="";
+  $("advanced-import").open=false;
+  goHome();
+});
+
+/* ---------- admin view: import + decrypt ---------- */
+var csvFileText="";
+$("admin-csv-file").addEventListener("change", function(){
+  var f=$("admin-csv-file").files && $("admin-csv-file").files[0];
+  csvFileText="";
+  if(!f) return;
+  readFileText(f).then(function(t){ csvFileText=t; $("decrypt-status").textContent="✅ CSV loaded. Tap Decrypt & show reports below."; });
+});
+function parseCSV(text){
+  var rows=[], row=[], cell="", inQuotes=false;
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    if(inQuotes){
+      if(c==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else inQuotes=false; }
+      else cell+=c;
+    }else if(c==='"'){ inQuotes=true; }
+    else if(c===","){ row.push(cell); cell=""; }
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[i+1]==="\n") i++;
+      row.push(cell); cell=""; rows.push(row); row=[];
+    }else cell+=c;
+  }
+  if(cell!==""||row.length){ row.push(cell); rows.push(row); }
   return rows;
 }
-async function decryptPayload(payload){
-  const obj=JSON.parse(atob(payload.trim()));
-  const rawAes=await crypto.subtle.decrypt({name:"RSA-OAEP"},adminPrivateKey,unb64(obj.wrappedKey));
-  const aes=await crypto.subtle.importKey("raw",rawAes,{name:"AES-GCM"},false,["decrypt"]);
-  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(obj.iv)},aes,unb64(obj.ciphertext));
-  return JSON.parse(dec.decode(pt));
+function extractPayloads(text){
+  var found=[], seen={};
+  function consider(candidate){
+    var t=String(candidate||"").trim().replace(/^"+|"+$/g,"");
+    if(t.length<80 || seen[t]) return;
+    try{
+      var obj=JSON.parse(b64ToText(t));
+      if(obj && obj.v===1 && obj.wrappedKey && obj.iv && obj.ciphertext){ seen[t]=true; found.push(t); }
+    }catch(e){}
+  }
+  String(text||"").split(/\s+/).forEach(consider);
+  parseCSV(String(text||"")).forEach(function(row){ row.forEach(consider); });
+  var runs=String(text||"").match(/[A-Za-z0-9+/=]{80,}/g)||[];
+  runs.forEach(consider);
+  return found;
 }
-function pick(r,names){for(const n of names){if(r[n]!==undefined&&r[n]!==""&&r[n]!==null)return r[n];}return "";}
-function normalise(r,ts){
-  return {timestamp:ts,date:pick(r,["date","reportDate"]),store:pick(r,["storeName","store","Store Name"]),
-    sales:pick(r,["salesKD","sales","salesKd","Sales (KD)"]),gross:pick(r,["grossSalesKD","grossSales","grossSalesKd"]),
-    di:pick(r,["diGcaPercent","diGca","DI GCA %"]),ta:pick(r,["taGcaPercent","taGca","TA GCA %"]),dt:pick(r,["dtGcaPercent","dtGca","DT GCA %"]),
-    sos:pick(r,["dtSosSeconds","dtSos","sos"]),hd:pick(r,["hdTc","hdTC"]),keeta:pick(r,["keetaTc","keetaTC"]),
-    complaints:Number(pick(r,["complaintCount","complaints","complaint"])||0),cancels:Number(pick(r,["cancellationCount","cancellations","cancellation"])||0),
-    promoQty:pick(r,["newPromoQuantity","newPromoQty","promoQuantity"]),promoKd:pick(r,["newPromoKD","newPromoKd","promoKD"]),
-    waste:pick(r,["wastePercent","waste"]),reason:pick(r,["complaintReason","reason"]),
-    picture:pick(r,["complaintPicture","picture","complaintImage"]),change:pick(r,["changeOfTheDay","change"]),raw:r};
+function decryptPayload(payload){
+  var obj=JSON.parse(b64ToText(payload));
+  return crypto.subtle.decrypt({name:"RSA-OAEP"}, adminPrivateKey, b64ToBytes(obj.wrappedKey))
+  .then(function(rawKey){
+    return crypto.subtle.importKey("raw", rawKey, {name:"AES-GCM"}, false, ["decrypt"]);
+  }).then(function(aesKey){
+    return crypto.subtle.decrypt({name:"AES-GCM", iv:b64ToBytes(obj.iv)}, aesKey, b64ToBytes(obj.ciphertext));
+  }).then(function(plain){
+    return JSON.parse(new TextDecoder().decode(plain));
+  });
 }
-async function loadReports(){
-  msg("feedMsg","Loading reports…","warn");
-  try{
-    const res=await fetch(DIRECT_FEED_URL+"&_="+Date.now(),{cache:"no-store"});
-    if(!res.ok)throw new Error("Feed returned "+res.status);
-    const rows=parseCsv(await res.text());
-    const header=rows[0]||[];const idx=header.findIndex(h=>h.trim().toLowerCase()==="encrypted report");
-    const col=idx>=0?idx:1;const cutoff=Date.now()-30*24*3600*1000;const out=[];
-    for(const row of rows.slice(1)){
-      const payload=(row[col]||"").trim();if(!payload)continue;
-      const ts=row[0]||"";const t=Date.parse(ts);if(t&&t<cutoff)continue;
-      try{out.push(normalise(await decryptPayload(payload),ts));}catch(e){/* not for this key / test row */}
+
+var allReports=[];
+var expiredCount=0;
+
+/* Shared: decrypt a list of locked payloads and show summary + store cards. */
+function decryptAndShow(unique, status, scrollToResults){
+  status.textContent="Decrypting "+unique.length+" report(s) in this browser…";
+  var results=[], failures=0;
+  var chain=Promise.resolve();
+  unique.forEach(function(p){
+    chain=chain.then(function(){
+      return decryptPayload(p).then(function(r){ results.push(r); })
+      .catch(function(){ failures++; });
+    });
+  });
+  return chain.then(function(){
+    var cutoff=new Date(); cutoff.setDate(cutoff.getDate()-HISTORY_DAYS);
+    var cutoffStr=cutoff.getFullYear()+"-"+("0"+(cutoff.getMonth()+1)).slice(-2)+"-"+("0"+cutoff.getDate()).slice(-2);
+    expiredCount=0;
+    allReports=results.filter(function(r){
+      if(r.date && r.date<cutoffStr){ expiredCount++; return false; }
+      return true;
+    });
+    allReports.sort(function(a,b){
+      if(a.date!==b.date) return a.date<b.date?1:-1;
+      return String(a.storeName).localeCompare(String(b.storeName));
+    });
+    var stores={};
+    allReports.forEach(function(r){ stores[r.storeName]=true; });
+    var sel=$("filter-store");
+    var keepStore=sel.value;
+    sel.innerHTML='<option value="">All stores</option>'+Object.keys(stores).sort().map(function(s){
+      return '<option value="'+esc(s)+'">'+esc(s)+'</option>';
+    }).join("");
+    if(keepStore && stores[keepStore]) sel.value=keepStore;
+    $("results-card").hidden=false;
+    status.textContent="✅ Showing "+allReports.length+" report(s)"+
+      (failures?(" · "+failures+" could not be opened with this key"):"")+
+      (expiredCount?(" · "+expiredCount+" older than 30 days hidden"):"")+".";
+    renderResults();
+    if(scrollToResults) $("results-card").scrollIntoView({behavior:"smooth"});
+    return allReports.length;
+  });
+}
+function uniquePayloads(list){
+  var unique=[], seen={};
+  list.forEach(function(p){ if(p && !seen[p]){ seen[p]=true; unique.push(p); } });
+  return unique;
+}
+
+/* Backup way (Advanced section): uploaded CSV or pasted locked text. */
+$("btn-decrypt").addEventListener("click", function(){
+  var status=$("decrypt-status");
+  if(!adminPrivateKey){ status.textContent="Tap Admin on the opening screen first."; goHome(); return; }
+  var unique=uniquePayloads(extractPayloads(csvFileText).concat(extractPayloads($("admin-paste").value)));
+  if(!unique.length){ status.textContent="No encrypted reports found. Upload the Google Forms CSV or paste locked report text."; return; }
+  decryptAndShow(unique, status, true);
+});
+
+/* ---------- direct view: auto-fetch the encrypted feed ---------- */
+/* Pull the "Encrypted Report" column out of the published sheet CSV.
+   Falls back to scanning the whole file if that header is not found. */
+function extractFeedPayloads(csvText){
+  var rows=parseCSV(String(csvText||""));
+  if(rows.length){
+    var header=rows[0].map(function(h){ return String(h||"").trim().toLowerCase(); });
+    var col=-1;
+    for(var i=0;i<header.length;i++){
+      if(header[i].indexOf("encrypted")>-1){ col=i; break; }
     }
-    decryptedReports=out.sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
-    renderReports();
-    $("adminUpdated").textContent="Last updated "+new Date().toLocaleString()+" · "+out.length+" report(s) in last 30 days";
-    $("feedMsg").className="msg";$("feedMsg").textContent="";
-  }catch(e){msg("feedMsg","Could not load reports. Check internet and tap Refresh. ("+e.message+")","err");}
+    if(col>-1){
+      var cells=[];
+      for(var r=1;r<rows.length;r++){ if(rows[r][col]) cells.push(rows[r][col]); }
+      var fromColumn=uniquePayloads(extractPayloads(cells.join("\n")));
+      if(fromColumn.length) return fromColumn;
+    }
+  }
+  return uniquePayloads(extractPayloads(csvText));
 }
-function renderReports(){
-  const total=decryptedReports.reduce((s,r)=>s+(Number(r.sales)||0),0);
-  $("stSales").textContent=total.toFixed(3)+" KD";
-  $("stStores").textContent=new Set(decryptedReports.map(r=>r.store)).size;
-  $("stComplaints").textContent=decryptedReports.reduce((s,r)=>s+r.complaints,0);
-  $("stCancels").textContent=decryptedReports.reduce((s,r)=>s+r.cancels,0);
-  if(!decryptedReports.length){$("reports").innerHTML='<div class="card">No reports yet in the last 30 days.</div>';return;}
-  $("reports").innerHTML=decryptedReports.map(r=>{
-    const picOk=/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.picture||"");
-    const rows=[["Date",r.date],["Sales (KD)",r.sales],["Gross Sales (KD)",r.gross],["DI GCA %",r.di],["TA GCA %",r.ta],["DT GCA %",r.dt],
-      ["DT SOS (seconds)",r.sos],["HD TC",r.hd],["Keeta TC",r.keeta],["Complaints",r.complaints],["Cancellations",r.cancels],
-      ["New Promo Qty",r.promoQty],["New Promo KD",r.promoKd],["Waste %",r.waste],["Complaint Reason",r.reason],["Change of the Day",r.change]]
-      .map(([k,v])=>"<tr><td>"+esc(k)+"</td><td>"+esc(v)+"</td></tr>").join("");
-    return '<details class="report"><summary>'+esc(r.store||"Store")+" · "+esc(r.date||"")+" · "+esc(r.sales)+" KD"
-      +(r.complaints?'<span class="badge red">'+r.complaints+" complaint</span>":"")
-      +(r.cancels?'<span class="badge">'+r.cancels+" cancellation</span>":"")
-      +"</summary><table>"+rows+"</table>"+(picOk?'<img class="pic" alt="Complaint picture" src="'+r.picture+'">':"")+"</details>";
+
+var feedLoading=false;
+function loadDirectFeed(){
+  if(!DIRECT_FEED_URL || feedLoading) return;
+  if(!adminPrivateKey){ goHome(); return; }
+  feedLoading=true;
+  var status=$("feed-status");
+  var btn=$("btn-refresh-feed");
+  btn.disabled=true;
+  btn.textContent="Loading reports…";
+  status.textContent="Loading reports…";
+  var sep=DIRECT_FEED_URL.indexOf("?")>-1 ? "&" : "?";
+  var url=DIRECT_FEED_URL+sep+"_="+Date.now();
+  fetch(url, {cache:"no-store"}).then(function(res){
+    if(!res.ok) throw new Error("feed returned "+res.status);
+    return res.text();
+  }).then(function(csvText){
+    var payloads=extractFeedPayloads(csvText);
+    if(!payloads.length){
+      allReports=[];
+      $("results-card").hidden=true;
+      status.textContent="No store reports yet. When a store sends its report, tap Refresh and it will appear here.";
+      $("feed-updated").textContent="Last updated "+new Date().toLocaleTimeString();
+      return null;
+    }
+    return decryptAndShow(payloads, status, false).then(function(){
+      $("feed-updated").textContent="Last updated "+new Date().toLocaleTimeString();
+    });
+  }).catch(function(){
+    status.textContent="Could not load reports. Check your internet connection, then tap Refresh to try again.";
+    $("feed-updated").textContent="";
+  }).then(function(){
+    feedLoading=false;
+    btn.disabled=false;
+    btn.textContent="🔄 Refresh reports";
+  });
+}
+$("btn-refresh-feed").addEventListener("click", loadDirectFeed);
+
+/* Called right after Admin unlock: direct view, no drama. */
+function initAdminView(){
+  var ready=!!DIRECT_FEED_URL;
+  $("direct-live").hidden=!ready;
+  $("advanced-import").open=false;
+  if(ready) loadDirectFeed();
+}
+
+/* Decrypted data is store-controlled: only ever render a picture that is a
+   strict base64 image data URL, so it can never break out of the src. */
+function safePicture(value){
+  return (typeof value==="string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value)) ? value : "";
+}
+function filteredReports(){
+  var d=$("filter-date").value, s=$("filter-store").value;
+  return allReports.filter(function(r){
+    return (!d || r.date===d) && (!s || r.storeName===s);
+  });
+}
+function fmt(n, dec){
+  if(n===null||n===undefined||isNaN(n)) return "—";
+  return Number(n).toLocaleString(undefined,{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0});
+}
+function badge(kind, text){
+  return '<span class="badge '+kind+'">'+esc(text)+'</span>';
+}
+function renderResults(){
+  var rows=filteredReports();
+  function sum(k){ return rows.reduce(function(a,r){ return a+(Number(r[k])||0); },0); }
+  function avg(k){ return rows.length? sum(k)/rows.length : 0; }
+  var storeSet={};
+  rows.forEach(function(r){ storeSet[r.storeName]=true; });
+  var storesSubmitted=Object.keys(storeSet).length;
+
+  /* big summary cards at the top */
+  var summary=[
+    ["💰", fmt(sum("salesKD"),3)+" KD", "Total sales"],
+    ["🏪", storesSubmitted+(STORE_LIST.length?(" / "+STORE_LIST.length):""), "Stores submitted · "+rows.length+" report(s)"],
+    ["⚠️", fmt(sum("complaintCount")), "Complaints"],
+    ["↩️", fmt(sum("cancellationCount")), "Cancellations"]
+  ];
+  $("summary-cards").innerHTML=summary.map(function(s){
+    return '<div class="summarycard"><div class="sic" aria-hidden="true">'+s[0]+'</div>'+
+      '<div class="sv">'+esc(s[1])+'</div><div class="sk">'+esc(s[2])+'</div></div>';
   }).join("");
+
+  var stats=[
+    [fmt(sum("grossSalesKD"),3)+" KD","Total gross sales"],
+    [fmt(avg("dtSosSeconds"))+" sec","Average DT SOS"],
+    [fmt(sum("hdTc")),"Total HD TC"],
+    [fmt(sum("keetaTc")),"Total Keeta TC"],
+    [fmt(sum("newPromoQty"))+" · "+fmt(sum("newPromoKD"),3)+" KD","New promo qty · KD"],
+    [fmt(avg("diGca"),2)+"%","Average DI GCA"],
+    [fmt(avg("taGca"),2)+"%","Average TA GCA"],
+    [fmt(avg("dtGca"),2)+"%","Average DT GCA"],
+    [fmt(avg("wastePct"),2)+"%","Average waste"]
+  ];
+  $("stats").innerHTML=stats.map(function(s){
+    return '<div class="stat"><div class="v">'+esc(s[0])+'</div><div class="k">'+esc(s[1])+'</div></div>';
+  }).join("");
+  $("results-status").textContent=rows.length
+    ? "Showing "+rows.length+" report(s) from the last 30 days. Tap a store card to see full details."
+    : "No reports match this filter.";
+  if(!rows.length){ $("results-cards").innerHTML=""; $("results-table-wrap").innerHTML=""; return; }
+
+  /* clean expandable cards (phones and tablets) */
+  $("results-cards").innerHTML=rows.map(function(r, idx){
+    var safePic=safePicture(r.complaintPicture);
+    var badges=
+      (Number(r.complaintCount)>0 ? badge("bad","⚠️ "+fmt(r.complaintCount)+" complaint(s)") : badge("good","✅ No complaints"))+
+      (Number(r.cancellationCount)>0 ? badge("warn","↩️ "+fmt(r.cancellationCount)+" cancellation(s)") : badge("good","No cancellations"));
+    function item(k,v){ return '<div class="detailitem"><span class="dk">'+esc(k)+'</span><span class="dv">'+esc(v)+'</span></div>'; }
+    var details=
+      item("Sales", fmt(r.salesKD,3)+" KD")+item("Gross sales", fmt(r.grossSalesKD,3)+" KD")+
+      item("DI GCA", fmt(r.diGca,2)+"%")+item("TA GCA", fmt(r.taGca,2)+"%")+item("DT GCA", fmt(r.dtGca,2)+"%")+
+      item("DT SOS", fmt(r.dtSosSeconds)+" sec")+
+      item("HD TC", fmt(r.hdTc))+item("Keeta TC", fmt(r.keetaTc))+
+      item("New promo", fmt(r.newPromoQty)+" · "+fmt(r.newPromoKD,3)+" KD")+
+      item("Waste", fmt(r.wastePct,2)+"%");
+    var complaintBlock="";
+    if(safePic || r.complaintReason){
+      complaintBlock='<div class="complaintblock"><h4>📷 Complaint picture &amp; reason</h4>'+
+        (safePic ? '<button type="button" class="picbtn" data-pic="'+idx+'" aria-label="View complaint picture for '+esc(r.storeName)+' full size">'+
+          '<img src="'+safePic+'" alt="Complaint picture from '+esc(r.storeName)+'"></button>'+
+          '<p class="smallprint">Tap picture to see it big.</p>' : "")+
+        (r.complaintReason ? '<p class="reason">'+esc(r.complaintReason)+'</p>' : "")+
+        '</div>';
+    }
+    return '<article class="reportcard">'+
+      '<button type="button" class="reporthead" data-expand="'+idx+'" aria-expanded="false">'+
+        '<span class="rstore">'+esc(r.storeName)+'</span>'+
+        '<span class="rmeta">'+esc(r.date)+' · Sales '+fmt(r.salesKD,3)+' KD</span>'+
+        '<span class="badges">'+badges+'</span>'+
+        '<span class="expandhint">Tap for full details ▾</span>'+
+      '</button>'+
+      '<div class="reportbody" id="report-body-'+idx+'" hidden>'+
+        '<div class="detailgrid">'+details+'</div>'+
+        complaintBlock+
+        '<div class="changeblock"><h4>📝 Change of the day</h4><p>'+esc(r.changeOfDay||"—")+'</p></div>'+
+      '</div></article>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-expand]"), function(btn){
+    btn.addEventListener("click", function(){
+      var body=$("report-body-"+btn.getAttribute("data-expand"));
+      var open=body.hidden;
+      body.hidden=!open;
+      btn.setAttribute("aria-expanded", open?"true":"false");
+      btn.querySelector(".expandhint").textContent=open?"Tap to close ▴":"Tap for full details ▾";
+    });
+  });
+
+  /* full table (wide screens only, hidden by CSS on phones) */
+  var html='<table><thead><tr><th>Store</th><th>Date</th><th>Sales KD</th><th>Gross KD</th>'+
+    '<th>DI GCA%</th><th>TA GCA%</th><th>DT GCA%</th><th>DT SOS</th><th>HD TC</th><th>Keeta TC</th>'+
+    '<th>Complaint</th><th>Cancel</th><th>Promo</th><th>Waste%</th><th>Picture / reason</th><th>Change of the day</th></tr></thead><tbody>';
+  rows.forEach(function(r, idx){
+    var picCell="—";
+    var safePic=safePicture(r.complaintPicture);
+    if(safePic){
+      picCell='<button type="button" class="thumb" data-pic="'+idx+'" aria-label="View complaint picture for '+esc(r.storeName)+'">'+
+        '<img class="thumb" src="'+safePic+'" alt="Complaint picture from '+esc(r.storeName)+'"></button>'+
+        (r.complaintReason?'<span class="sub">'+esc(r.complaintReason)+'</span>':"");
+    }else if(r.complaintReason){
+      picCell='<span class="sub">'+esc(r.complaintReason)+'</span>';
+    }
+    html+='<tr>'+
+      '<td data-label="Store">'+esc(r.storeName)+'</td>'+
+      '<td data-label="Date">'+esc(r.date)+'</td>'+
+      '<td data-label="Sales KD">'+fmt(r.salesKD,3)+'</td>'+
+      '<td data-label="Gross KD">'+fmt(r.grossSalesKD,3)+'</td>'+
+      '<td data-label="DI GCA %">'+fmt(r.diGca,2)+'</td>'+
+      '<td data-label="TA GCA %">'+fmt(r.taGca,2)+'</td>'+
+      '<td data-label="DT GCA %">'+fmt(r.dtGca,2)+'</td>'+
+      '<td data-label="DT SOS (sec)">'+fmt(r.dtSosSeconds)+'</td>'+
+      '<td data-label="HD TC">'+fmt(r.hdTc)+'</td>'+
+      '<td data-label="Keeta TC">'+fmt(r.keetaTc)+'</td>'+
+      '<td data-label="Complaint">'+fmt(r.complaintCount)+'</td>'+
+      '<td data-label="Cancellation">'+fmt(r.cancellationCount)+'</td>'+
+      '<td data-label="New promo">'+fmt(r.newPromoQty)+' · '+fmt(r.newPromoKD,3)+' KD</td>'+
+      '<td data-label="Waste %">'+fmt(r.wastePct,2)+'</td>'+
+      '<td data-label="Complaint picture / reason">'+picCell+'</td>'+
+      '<td data-label="Change of the day"><span class="sub">'+esc(r.changeOfDay||"—")+'</span></td>'+
+    '</tr>';
+  });
+  html+='</tbody></table>';
+  $("results-table-wrap").innerHTML=html;
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pic]"), function(btn){
+    btn.addEventListener("click", function(){
+      var r=rows[Number(btn.getAttribute("data-pic"))];
+      $("modal-img").src=safePicture(r.complaintPicture);
+      $("modal-cap").textContent=r.storeName+" · "+r.date+(r.complaintReason?(" — "+r.complaintReason):"");
+      $("pic-modal").classList.add("open");
+    });
+  });
 }
-function exportCsv(){
-  const head=["Timestamp","Date","Store","Sales KD","Gross Sales KD","DI GCA %","TA GCA %","DT GCA %","DT SOS","HD TC","Keeta TC","Complaints","Cancellations","New Promo Qty","New Promo KD","Waste %","Complaint Reason","Change of the Day"];
-  const lines=[head.join(",")].concat(decryptedReports.map(r=>[r.timestamp,r.date,r.store,r.sales,r.gross,r.di,r.ta,r.dt,r.sos,r.hd,r.keeta,r.complaints,r.cancels,r.promoQty,r.promoKd,r.waste,r.reason,r.change]
-    .map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")));
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="daily-store-reports.csv";a.click();
-}
+$("filter-date").addEventListener("change", renderResults);
+$("filter-store").addEventListener("change", renderResults);
+$("btn-clear-filters").addEventListener("click", function(){
+  $("filter-date").value=""; $("filter-store").value=""; renderResults();
+});
+$("btn-close-modal").addEventListener("click", function(){ $("pic-modal").classList.remove("open"); });
+$("pic-modal").addEventListener("click", function(ev){ if(ev.target===this) this.classList.remove("open"); });
+
+$("btn-export").addEventListener("click", function(){
+  var rows=filteredReports();
+  if(!rows.length) return;
+  var cols=[["date","Date"],["storeName","Store Name"],["salesKD","Sales KD"],["grossSalesKD","Gross Sales KD"],
+    ["diGca","DI GCA %"],["taGca","TA GCA %"],["dtGca","DT GCA %"],["dtSosSeconds","DT SOS (sec)"],
+    ["hdTc","HD TC"],["keetaTc","Keeta TC"],["complaintCount","Complaint"],["cancellationCount","Cancellation"],
+    ["newPromoQty","New Promo Qty"],["newPromoKD","New Promo KD"],["wastePct","Waste %"],
+    ["complaintReason","Complaint Reason"],["changeOfDay","Change of the Day"],["submittedAt","Submitted At"]];
+  function cell(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
+  var csv=cols.map(function(c){ return cell(c[1]); }).join(",")+"\n"+
+    rows.map(function(r){ return cols.map(function(c){ return cell(r[c[0]]); }).join(","); }).join("\n");
+  var blob=new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="daily-store-reports-decrypted.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+
+/* start on the one-tap login screen: all stores + Admin */
+showScreen("home");
 </script>
 </body>
 </html>
