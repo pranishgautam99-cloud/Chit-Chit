@@ -52,15 +52,6 @@ button{cursor:pointer}
 .biglogin.admin .d{color:var(--muted);opacity:1}
 .biglogin:active{transform:scale(.99)}
 .smallprint{color:var(--muted);font-size:.86rem;margin:18px 2px 0}
-.storegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
-@media(max-width:380px){.storegrid{grid-template-columns:1fr}}
-.storebtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:112px;text-align:left;border-radius:18px;padding:16px;border:2px solid var(--brand);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.storebtn .sname{font-size:1.28rem;font-weight:800;line-height:1.2}
-.storebtn .scode{color:var(--muted);font-weight:700;font-size:.95rem}
-.storebtn .spin{margin-top:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:1.12rem;letter-spacing:.12em;font-family:"IBM Plex Mono",ui-monospace,monospace}
-.storebtn:active{transform:scale(.99)}
-.storebtn:disabled{opacity:.55}
-.home h2.taphead{margin:24px 0 12px;font-size:1.4rem;font-weight:800}
 details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:16px 0 0}
 summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem}
 details p,details li{color:var(--muted)}
@@ -209,50 +200,39 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
     <div class="home">
       <span class="lockbadge">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        All set — tap to log in, no typing
+        Each store sees only its own report
       </span>
       <h1>Daily Store Report</h1>
-      <p class="sub">Just tap your store below — or tap Admin. No PIN typing, no passphrase typing.</p>
+      <p class="sub">Store team: tap <strong>Store Login</strong>, select your store and enter your PIN. Admin: tap <strong>Admin Login</strong> and enter your passphrase.</p>
 
-      <div class="note warn" style="margin:0 0 18px">
-        <strong>⚠️ Anyone with this link can open Admin and all store forms</strong>
-        All store PINs are shown below and Admin opens with one tap, as requested. Share this link only with people you trust.
-      </div>
-
-      <button type="button" class="biglogin admin" id="btn-go-admin" style="border-width:3px">
+      <button type="button" class="biglogin store" id="btn-go-store">
         <span class="ic" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5-3h13L20 7"/><path d="M4 7v13h16V7"/><path d="M4 7a2.7 2.7 0 0 0 5.3 0A2.7 2.7 0 0 0 14.7 7 2.7 2.7 0 0 0 20 7"/><path d="M9.5 20v-6h5v6"/></svg>
         </span>
-        <span><span class="t">Admin</span><span class="d" id="admin-btn-desc">Tap to open all store reports — no passphrase</span></span>
+        <span><span class="t">Store Login</span><span class="d">Select your store + enter your 4-digit PIN</span></span>
         <span class="arrow" aria-hidden="true">&rsaquo;</span>
       </button>
 
-      <h2 class="taphead">Tap your store to log in</h2>
-      <div class="storegrid" id="store-buttons">
-        <button type="button" class="storebtn" data-store="Sabahiya (B036)" data-pin="9707" aria-label="Log in as Sabahiya B036, PIN 9707"><span class="sname">Sabahiya</span><span class="scode">B036</span><span class="spin">PIN 9707</span></button>
-        <button type="button" class="storebtn" data-store="Riqqa (B034)" data-pin="2180" aria-label="Log in as Riqqa B034, PIN 2180"><span class="sname">Riqqa</span><span class="scode">B034</span><span class="spin">PIN 2180</span></button>
-        <button type="button" class="storebtn" data-store="Alkout (B118)" data-pin="9301" aria-label="Log in as Alkout B118, PIN 9301"><span class="sname">Alkout</span><span class="scode">B118</span><span class="spin">PIN 9301</span></button>
-        <button type="button" class="storebtn" data-store="Mangaf (B085)" data-pin="9783" aria-label="Log in as Mangaf B085, PIN 9783"><span class="sname">Mangaf</span><span class="scode">B085</span><span class="spin">PIN 9783</span></button>
-        <button type="button" class="storebtn" data-store="Hadiya (B082)" data-pin="4357" aria-label="Log in as Hadiya B082, PIN 4357"><span class="sname">Hadiya</span><span class="scode">B082</span><span class="spin">PIN 4357</span></button>
-        <button type="button" class="storebtn" data-store="Ahmadi (B130)" data-pin="4004" aria-label="Log in as Ahmadi B130, PIN 4004"><span class="sname">Ahmadi</span><span class="scode">B130</span><span class="spin">PIN 4004</span></button>
-        <button type="button" class="storebtn" data-store="Istrahat 1 (B014)" data-pin="9497" aria-label="Log in as Istrahat 1 B014, PIN 9497"><span class="sname">Istrahat 1</span><span class="scode">B014</span><span class="spin">PIN 9497</span></button>
-        <button type="button" class="storebtn" data-store="Istrahat 2 (B015)" data-pin="3968" aria-label="Log in as Istrahat 2 B015, PIN 3968"><span class="sname">Istrahat 2</span><span class="scode">B015</span><span class="spin">PIN 3968</span></button>
-        <button type="button" class="storebtn" data-store="Road 40 (B090)" data-pin="9970" aria-label="Log in as Road 40 B090, PIN 9970"><span class="sname">Road 40</span><span class="scode">B090</span><span class="spin">PIN 9970</span></button>
-        <button type="button" class="storebtn" data-store="Fahaheel (B124)" data-pin="2041" aria-label="Log in as Fahaheel B124, PIN 2041"><span class="sname">Fahaheel</span><span class="scode">B124</span><span class="spin">PIN 2041</span></button>
-      </div>
+      <button type="button" class="biglogin admin" id="btn-go-admin">
+        <span class="ic" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg>
+        </span>
+        <span><span class="t">Admin Login</span><span class="d">Enter your Admin passphrase to see all reports</span></span>
+        <span class="arrow" aria-hidden="true">&rsaquo;</span>
+      </button>
       <div id="home-message" aria-live="polite"></div>
 
       <details>
         <summary>How it works</summary>
         <ul>
-          <li><strong>Store:</strong> tap your store name above (your PIN is shown on the button), fill the daily report, tap send. It is locked (encrypted) on your phone before it is sent.</li>
-          <li><strong>Admin:</strong> tap the Admin button above — it opens straight into all store reports, no passphrase typing and no backup file needed.</li>
-          <li><strong>Warning:</strong> anyone with this link can tap Admin or any store. History is kept for 1 month, then it is hidden and should be deleted. Reports sent before this update were locked with the old key and cannot be opened anymore — new reports work normally.</li>
+          <li><strong>Store:</strong> tap Store Login, select <strong>your own store</strong>, enter <strong>your store&rsquo;s 4-digit PIN</strong> (given by Admin), fill the daily report and tap send. Your PIN opens only your store&rsquo;s form — you cannot see any other store&rsquo;s report. The report is locked (encrypted) on your phone before it is sent.</li>
+          <li><strong>Admin:</strong> tap Admin Login and enter your Admin passphrase. Reports then open directly — no backup file to import, on any phone or browser.</li>
+          <li><strong>Keep it private:</strong> do not share your store PIN with other stores, and never share the Admin passphrase with stores. History is kept for 1 month, then it is hidden and should be deleted.</li>
         </ul>
         <p><strong>Add to Home Screen:</strong> iPhone Safari &rarr; Share &rarr; Add to Home Screen. Android Chrome &rarr; &#8942; menu &rarr; Add to Home screen.</p>
       </details>
 
-      <p class="smallprint">All PINs are visible and Admin opens with one tap, so treat this link itself as the key: anyone who has it can open Admin and every store form. Reports are still encrypted on the store phone before sending, including complaint pictures.</p>
+      <p class="smallprint">Each store PIN opens only that store&rsquo;s report form. Only the Admin passphrase opens all store reports. Reports are encrypted on the store phone before sending, including complaint pictures.</p>
     </div>
   </section>
 
@@ -433,7 +413,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
           <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
         </div>
         <h2>Report sent ✅</h2>
-        <p id="success-text">Your encrypted report was sent. Admin can open it from the Admin button.</p>
+        <p id="success-text">Your encrypted report was sent. Admin can open it after Admin Login.</p>
         <div class="btnrow">
           <button type="button" class="btn secondary" id="btn-send-another">Send another report</button>
           <button type="button" class="btn" id="btn-success-logout">Logout</button>
@@ -461,34 +441,17 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
       </div>
 
       <div class="card" id="admin-unlock-card">
-        <h2>🔐 Enter your passphrase</h2>
-        <p>Unlocking happens only on this device — your key and passphrase are never sent anywhere. On a <strong>new phone or new link</strong>, first import your private-key backup file below, then enter the same passphrase.</p>
+        <h2>🔐 Enter your Admin passphrase</h2>
+        <p>Only Admin can open store reports. The Admin key is built into this app in encrypted form, so this works on any phone or browser — <strong>no backup file to import</strong>. Your passphrase is checked only on this device and is never sent anywhere.</p>
         <div id="admin-device-status" aria-live="polite"></div>
         <div class="field">
-          <label for="admin-pass">Passphrase <span class="hint">(the one you created in Admin Setup, at least 10 characters)</span></label>
+          <label for="admin-pass">Admin passphrase <span class="hint">(Admin only — do not share with stores)</span></label>
           <input type="password" id="admin-pass" autocomplete="current-password" style="min-height:66px;font-size:1.15rem">
           <button type="button" class="showtoggle" id="btn-show-admin-pass" aria-pressed="false">Show passphrase</button>
         </div>
         <div id="admin-login-message" aria-live="polite"></div>
         <button type="button" class="btn full" id="btn-admin-unlock" style="min-height:68px;font-size:1.2rem">Unlock &amp; see reports</button>
-
-        <details id="admin-import-details">
-          <summary>New device? Import your backup file</summary>
-          <p>Choose the private-key backup file you downloaded during setup, enter the same passphrase above, then tap the button below. The encrypted backup will be saved on this device for next time.</p>
-          <div class="field">
-            <label for="admin-backup-file">Private-key backup file</label>
-            <input type="file" id="admin-backup-file" accept=".json,application/json,text/plain" style="width:100%;min-height:56px;padding:12px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface)">
-          </div>
-          <div class="field">
-            <label for="admin-backup-paste">…or paste the backup file contents</label>
-            <textarea id="admin-backup-paste" class="code" rows="3" placeholder="Paste backup JSON here if you cannot pick the file"></textarea>
-          </div>
-          <button type="button" class="btn secondary full" id="btn-admin-import">Import backup &amp; unlock</button>
-        </details>
-
-        <div class="btnrow">
-          <button type="button" class="btn secondary" id="btn-go-setup">First time? Do admin setup</button>
-        </div>
+        <p class="smallprint">A wrong passphrase will not open Admin. Stores cannot use this login — each store must use Store Login with its own PIN.</p>
       </div>
     </div>
   </section>
@@ -586,7 +549,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
         <button type="button" class="btn full" id="btn-refresh-feed" style="min-height:64px;font-size:1.15rem;margin-top:12px">🔄 Refresh reports</button>
       </div>
 
-      <p class="smallprint">⚠️ Anyone with this link can open this Admin view. The direct feed contains only encrypted (locked) reports and decryption happens only on this device. History is kept for 1 month: reports older than 30 days are automatically hidden here. Reports sent before the one-tap update were locked with the old key and will show as could not be opened.</p>
+      <p class="smallprint">The direct feed contains only encrypted (locked) reports and decryption happens only on this device, after your Admin passphrase unlocks the key. History is kept for 1 month: reports older than 30 days are automatically hidden here. Reports locked with the old key will show as could not be opened.</p>
     </div>
 
     <details id="advanced-import">
@@ -632,14 +595,14 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
       <ul>
         <li><strong>Locked on the store phone:</strong> the report — including the complaint picture — is encrypted in the browser with a fresh AES-256 key, and that key is locked with your RSA-3072 public key. No store name or number travels outside the locked text.</li>
         <li><strong>Google is only a mailbox:</strong> it stores locked text it cannot read. Google can still see that a submission arrived and when, but not the contents.</li>
-        <li><strong>One-tap Admin:</strong> the Admin key is built into this app and unlocks automatically when Admin is tapped, so anyone with this link can open all reports. Decryption happens locally on this device.</li>
-        <li><strong>Store PINs:</strong> shown on the opening screen; tapping a store logs straight into its locked report form.</li>
+        <li><strong>Admin passphrase:</strong> the Admin key is built into this app in encrypted form and only unlocks when the correct Admin passphrase is typed. Decryption happens locally on this device.</li>
+        <li><strong>Store PINs:</strong> each store selects its own store and enters its own PIN, which opens only that store&rsquo;s locked report form. PINs are not shown anywhere in the app.</li>
         <li><strong>1-month history:</strong> reports older than 30 days are hidden here. Delete old responses in Google Forms monthly.</li>
       </ul>
     </details>
   </section>
 
-  <p class="foot">Tap to log in · Anyone with this link can open Admin and all store forms</p>
+  <p class="foot">Store Login with your own PIN · Admin Login with the Admin passphrase</p>
 </main>
 
 <div class="modal" id="pic-modal" role="dialog" aria-modal="true" aria-label="Complaint picture">
@@ -653,17 +616,20 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
 <script>
 "use strict";
 /* ================================================================
-   CONFIG — one-tap login build, fresh RSA-OAEP-3072 keypair
-   (key fingerprint 4251 0683 723D CA38 6CD1 81E3 48F0 4FCB). 10 stores with PINs shown on the
-   opening screen; tapping a store logs straight in.
-   The private key below is embedded encrypted with the Admin
-   passphrase and auto-unlocked in code when Admin is tapped, so
-   anyone with this link can open Admin and all store forms.
-   Reports encrypted to the previous key cannot be opened. 
+   CONFIG — access-controlled login, fresh RSA-OAEP-3072 keypair
+   (key fingerprint 4251 0683 723D CA38 6CD1 81E3 48F0 4FCB).
+   Opening screen: Store Login and Admin Login only. No PINs are
+   shown; each store selects its own store and types its PIN
+   (checked against the salted hashes below), which opens only
+   that store's locked report form.
+   The private key below is embedded in encrypted form and only
+   unlocks when Admin types the correct passphrase — the
+   passphrase itself is NOT in this code, and no backup import
+   is needed on any device.
+   Reports encrypted to the previous key cannot be opened.
    ================================================================ */
 var ADMIN_PUBLIC_KEY_JWK = {"key_ops":["encrypt"],"ext":true,"alg":"RSA-OAEP-256","kty":"RSA","n":"mv4lk_piCh3OMG9pdVKOOTU6-w93rcfsibIGZd-RyBn9HwU_3mybrkNCuHchCX-OorUuOPmIlf0dnd89H7IqOo83Hg_KNsycnHdx-nqZnbc20b688IDiXq627NZyZRqPNSk5fvr7MJhU5goc8-sAggZbIK-ooKdocPyN5XFb92PqZIva-uwAumFxUaQbCLGeBDekEg5lBAub2HnSi2O1dMKM3_fYevs8QDcBhWMWeRqWjRFTJrJruIb8ctU2MIsS8iSyhkk6HTM9eFKitVxY38umRT9tnU3MAA9ohBUF17781RitSRGMGaapBmATavCQpEb8q3J7_LkcykXY3jJR4eB3fkqauZ8LjN1C4gr2-AASzcsiJz8WAFv-PltdPPycE5CQFTWRLD0KhI3QemUFK_6B7oj0gfyvMNu-fKdaE-8vwvC1SbHYnTBWYTEekSizSfwlEKToxIBIRtgWWR24KCEfhOg6GGCZOCgF2C5p-2U6qnIBtdCgHZdIuRoDDXgn","e":"AQAB"};
 var ADMIN_EMBEDDED_BACKUP = {"type":"encrypted-daily-store-report-private-key","v":1,"createdAt":"2026-12-22T00:48:01.068Z","fingerprint":"4251 0683 723D CA38 6CD1 81E3 48F0 4FCB","publicKeyCode":"EDSR-PUB-v1.eyJrZXlfb3BzIjpbImVuY3J5cHQiXSwiZXh0Ijp0cnVlLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJrdHkiOiJSU0EiLCJuIjoibXY0bGtfcGlDaDNPTUc5cGRWS09PVFU2LXc5M3JjZnNpYklHWmQtUnlCbjlId1VfM215YnJrTkN1SGNoQ1gtT29yVXVPUG1JbGYwZG5kODlIN0lxT284M0hnX0tOc3ljbkhkeC1ucVpuYmMyMGI2ODhJRGlYcTYyN05aeVpScVBOU2s1ZnZyN01KaFU1Z29jOC1zQWdnWmJJSy1vb0tkb2NQeU41WEZiOTJQcVpJdmEtdXdBdW1GeFVhUWJDTEdlQkRla0VnNWxCQXViMkhuU2kyTzFkTUtNM19mWWV2czhRRGNCaFdNV2VScVdqUkZUSnJKcnVJYjhjdFUyTUlzUzhpU3loa2s2SFRNOWVGS2l0VnhZMzh1bVJUOXRuVTNNQUE5b2hCVUYxNzc4MVJpdFNSR01HYWFwQm1BVGF2Q1FwRWI4cTNKN19Ma2N5a1hZM2pKUjRlQjNma3FhdVo4TGpOMUM0Z3IyLUFBU3pjc2lKejhXQUZ2LVBsdGRQUHljRTVDUUZUV1JMRDBLaEkzUWVtVUZLXzZCN29qMGdmeXZNTnUtZktkYUUtOHZ3dkMxU2JIWW5UQldZVEVla1NpelNmd2xFS1RveElCSVJ0Z1dXUjI0S0NFZmhPZzZHR0NaT0NnRjJDNXAtMlU2cW5JQnRkQ2dIWmRJdVJvRERYZ24iLCJlIjoiQVFBQiJ9","kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":310000,"salt":"iCbB2q9yyJ1hpv3sFMMbhA=="},"cipher":{"name":"AES-GCM","iv":"O5AwAuUx2tU8flJZ"},"ciphertext":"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"};
-var ADMIN_AUTO_PASSPHRASE = "Yousef0102";
 var STORE_LIST = ["Sabahiya (B036)", "Riqqa (B034)", "Alkout (B118)", "Mangaf (B085)", "Hadiya (B082)", "Ahmadi (B130)", "Istrahat 1 (B014)", "Istrahat 2 (B015)", "Road 40 (B090)", "Fahaheel (B124)"];
 var STORE_PIN_HASHES = {"Sabahiya (B036)": {"salt": "71ef60edda15a4d93fd00e8102bdab40", "hash": "220680830350e1113bb37da61cb5d92e30a6976aecd7613f0fa1d23906fa6bbc"}, "Riqqa (B034)": {"salt": "bca66690ccec2c8e50b354b0e77b9fa8", "hash": "7b663c7caaf8e92c60ff2d40f3dba1977e923078d7add9154235a11b2a0d4a04"}, "Alkout (B118)": {"salt": "93746e78af738f0fed4a97ee1a6db1ca", "hash": "07d90a9b49afcec3da83e70eeb8cddf4a524231af2f3c2257b10c22e0673f51b"}, "Mangaf (B085)": {"salt": "74fe4fe12b36a3475c99cf72c2076535", "hash": "97d4b8b0894a44e73db0e76238fc8f5a6470acf6f9c833514584e72a0ca21cc0"}, "Hadiya (B082)": {"salt": "019aba3ba8728c6daafa8be714a0944c", "hash": "7825ac66b8ff8ec1ab3ea63949b1d74d33330205e310e9daf9c34a0de2529b51"}, "Ahmadi (B130)": {"salt": "d712521dcc8e003c7934f3f686b6b88e", "hash": "8ec68bfde36674320ef60b5be380649a3c8d3b25ca3d968ffe41d0ec4f8c242f"}, "Istrahat 1 (B014)": {"salt": "4b8b7b837ab353eb8bfcea4e14f21f0b", "hash": "00a0d991c252a9e0a91ce373b6d7df9eb940f6f2b402cf950d93c7623dfe3482"}, "Istrahat 2 (B015)": {"salt": "924f8acdb4926041c29413265a6017f2", "hash": "79b6b458cf7abc315325313a1737484027425535e66a54c6e63d8152442ab197"}, "Road 40 (B090)": {"salt": "d9e9f1172a85ba870981d6d3a912341e", "hash": "1efafa5493d27d25e707de120848154209de6e4370faf37896523b2715b84571"}, "Fahaheel (B124)": {"salt": "32f4ef6cf90f932f6e5c74a320539b2d", "hash": "4d8b25228031f9e1d73d82e4af70f2267c8d4669a16883e9466b019a33317029"}};
 
@@ -763,7 +729,10 @@ function showScreen(name){
 }
 function goHome(){
   $("login-pin").value="";
+  $("login-store").value="";
+  $("store-login-message").innerHTML="";
   $("admin-pass").value="";
+  $("admin-login-message").innerHTML="";
   showScreen("home");
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-back-home]"), function(b){
@@ -781,7 +750,7 @@ function populateStoreSelect(){
     if(nr && nr.parentNode) nr.parentNode.removeChild(nr);
     $("store-login-card").hidden=false;
     var sel=$("login-store");
-    sel.innerHTML='<option value="">— Select your store —</option>'+STORE_LIST.map(function(name){
+    sel.innerHTML='<option value="">Select your store</option>'+STORE_LIST.map(function(name){
       return '<option value="'+esc(name)+'">'+esc(name)+'</option>';
     }).join("");
   }else{
@@ -790,37 +759,13 @@ function populateStoreSelect(){
   return ready;
 }
 populateStoreSelect();
-/* One-tap store login: PIN is shown on the button; tapping verifies it
-   against the salted hash and opens that store's locked report form. */
-Array.prototype.forEach.call(document.querySelectorAll(".storebtn"), function(btn){
-  btn.addEventListener("click", function(){
-    var store=btn.getAttribute("data-store");
-    var pin=btn.getAttribute("data-pin");
-    var msg=$("home-message");
-    if(!configReady() || !STORE_PIN_HASHES[store]){
-      msg.innerHTML=noteHTML("err","Store not ready","Please ask your admin to check the app setup.");
-      return;
-    }
-    if(!hasCrypto()){
-      msg.innerHTML=noteHTML("err","Cannot log in in this browser",CRYPTO_MSG);
-      return;
-    }
-    btn.disabled=true;
-    msg.innerHTML=noteHTML("info","Opening "+store+"…","Logging you in — no typing needed.");
-    pinHash(STORE_PIN_HASHES[store].salt, pin).then(function(hash){
-      if(hash!==STORE_PIN_HASHES[store].hash) throw new Error("PIN check failed for "+store+".");
-      return importPublicKey(ADMIN_PUBLIC_KEY_JWK);
-    }).then(function(key){
-      storePublicKey=key;
-      currentStore=store;
-      btn.disabled=false;
-      msg.innerHTML="";
-      openStoreReport();
-    }).catch(function(err){
-      btn.disabled=false;
-      msg.innerHTML=noteHTML("err","Could not open "+store,(err&&err.message)?err.message:"Please tap your store again.");
-    });
-  });
+/* Opening screen: only Store Login and Admin Login. */
+$("btn-go-store").addEventListener("click", function(){
+  $("login-store").value="";
+  $("login-pin").value="";
+  $("store-login-message").innerHTML="";
+  showScreen("store-login");
+  $("login-store").focus();
 });
 $("btn-show-pin").addEventListener("click", function(){
   var show=$("login-pin").type==="password";
@@ -914,16 +859,10 @@ $("btn-send-another").addEventListener("click", function(){
 });
 
 /* ---------- admin entry: setup, import, or passphrase ---------- */
-function storedAdminBackup(){
-  try{ return localStorage.getItem(ADMIN_BACKUP_STORAGE) || ""; }catch(e){ return ""; }
-}
 function refreshAdminDeviceStatus(){
-  var has=!!storedAdminBackup();
-  $("admin-device-status").innerHTML=has
-    ? noteHTML("ok","Admin key found on this device","Enter your passphrase and tap Unlock.")
-    : noteHTML("warn","No admin key on this device yet","Passphrase alone cannot unlock here. Open \u201cNew device? Import your backup file\u201d below, choose your backup file, enter the same passphrase, then tap Import backup & unlock.");
-  $("admin-import-details").open=!has;
-  return has;
+  $("admin-device-status").innerHTML=
+    noteHTML("ok","Ready on this device","Just enter your Admin passphrase below — no backup file needed.");
+  return true;
 }
 $("btn-show-admin-pass").addEventListener("click", function(){
   var show=$("admin-pass").type==="password";
@@ -932,33 +871,15 @@ $("btn-show-admin-pass").addEventListener("click", function(){
   this.setAttribute("aria-pressed", show?"true":"false");
   $("admin-pass").focus();
 });
-/* One-tap Admin: auto-unlock the embedded encrypted private key with the
-   Admin passphrase in code — no typing, no backup import. Anyone with
-   this link can therefore open Admin (labelled on the opening screen). */
+/* Admin Login: passphrase must be typed to unlock the embedded
+   encrypted private key. Nothing auto-unlocks. */
 $("btn-go-admin").addEventListener("click", function(){
-  var btn=$("btn-go-admin");
-  var msg=$("home-message");
-  if(!hasCrypto()){
-    msg.innerHTML=noteHTML("err","Cannot open Admin in this browser",CRYPTO_MSG);
-    return;
-  }
-  btn.disabled=true;
-  $("admin-btn-desc").textContent="Opening Admin…";
-  msg.innerHTML=noteHTML("info","Opening Admin…","Unlocking automatically — no passphrase needed.");
-  unlockWithBackup(JSON.stringify(ADMIN_EMBEDDED_BACKUP), ADMIN_AUTO_PASSPHRASE).then(function(){
-    btn.disabled=false;
-    $("admin-btn-desc").textContent="Tap to open all store reports — no passphrase";
-    msg.innerHTML="";
-    showScreen("admin-view");
-    initAdminView();
-  }).catch(function(err){
-    btn.disabled=false;
-    $("admin-btn-desc").textContent="Tap to open all store reports — no passphrase";
-    adminPrivateKey=null;
-    msg.innerHTML=noteHTML("err","Could not open Admin",(err&&err.message)?err.message:"Please tap Admin again.");
-  });
+  $("admin-pass").value="";
+  $("admin-login-message").innerHTML="";
+  refreshAdminDeviceStatus();
+  showScreen("admin-login");
+  $("admin-pass").focus();
 });
-$("btn-go-setup").addEventListener("click", function(){ showScreen("admin-setup"); });
 $("btn-setup-to-login").addEventListener("click", function(){
   refreshAdminDeviceStatus();
   showScreen("admin-login");
@@ -1259,7 +1180,7 @@ $("report-form").addEventListener("submit", function(ev){
   ev.preventDefault();
   var btn=$("btn-send");
   if(!currentStore || !storePublicKey){
-    storeMessage("err","Please log in again.","Tap Logout, then tap your store button again.");
+    storeMessage("err","Please log in again.","Tap Logout, then log in again with your store PIN.");
     return;
   }
   var report={
@@ -1323,7 +1244,7 @@ $("report-form").addEventListener("submit", function(ev){
     body.set(MAILBOX_FIELD, payload);
     return fetch(MAILBOX_URL, {method:"POST", mode:"no-cors", body:body}).then(function(){
       $("success-text").textContent="Your report for "+report.storeName+" ("+report.date+") was locked on this phone and sent at "+
-        new Date().toLocaleTimeString()+". Admin can open it from the Admin button.";
+        new Date().toLocaleTimeString()+". Admin can open it after Admin Login.";
       btn.disabled=false;
       btn.textContent="🔒 Encrypt & send report";
       showScreen("store-success");
@@ -1369,16 +1290,6 @@ function encryptReport(report){
 
 /* ---------- admin login: unlock private key ---------- */
 var adminPrivateKey=null;
-var backupFileText="";
-$("admin-backup-file").addEventListener("change", function(){
-  var f=$("admin-backup-file").files && $("admin-backup-file").files[0];
-  backupFileText="";
-  if(!f) return;
-  readFileText(f).then(function(t){
-    backupFileText=t;
-    $("admin-login-message").innerHTML=noteHTML("info","Backup file loaded","Enter your passphrase above, then tap Import backup & unlock.");
-  });
-});
 function unlockWithBackup(text, pass){
   if(!hasCrypto()) return Promise.reject(new Error(CRYPTO_MSG));
   var backup;
@@ -1404,12 +1315,11 @@ function adminUnlockFlow(text, saveToDevice){
   var msg=$("admin-login-message");
   var pass=$("admin-pass").value;
   if(!text){
-    msg.innerHTML=noteHTML("err","No backup found on this device","Open “New device? Import your backup file” below, or do Admin Setup first.");
-    $("admin-import-details").open=true;
+    msg.innerHTML=noteHTML("err","Admin key not available","Please ask Muse to check the app setup.");
     return;
   }
   if(!pass){
-    msg.innerHTML=noteHTML("err","Enter your passphrase","Type the passphrase you created in Admin Setup.");
+    msg.innerHTML=noteHTML("err","Enter your Admin passphrase","Type your Admin passphrase, then tap Unlock.");
     $("admin-pass").focus();
     return;
   }
@@ -1418,9 +1328,9 @@ function adminUnlockFlow(text, saveToDevice){
     return;
   }
   msg.innerHTML=noteHTML("info","Unlocking…","Checking your passphrase on this device.");
-  var unlockBtn=$("btn-admin-unlock"), importBtn=$("btn-admin-import");
-  unlockBtn.disabled=true; importBtn.disabled=true;
-  function restoreBtns(){ unlockBtn.disabled=false; importBtn.disabled=false; }
+  var unlockBtn=$("btn-admin-unlock");
+  unlockBtn.disabled=true; unlockBtn.textContent="Unlocking…";
+  function restoreBtns(){ unlockBtn.disabled=false; unlockBtn.textContent="Unlock & see reports"; }
   var attempt=unlockWithBackup(text, pass);
   if(pass.trim()!==pass){
     attempt=attempt.catch(function(){ return unlockWithBackup(text, pass.trim()); });
@@ -1435,16 +1345,13 @@ function adminUnlockFlow(text, saveToDevice){
   }).catch(function(err){
     restoreBtns();
     adminPrivateKey=null;
-    msg.innerHTML=noteHTML("err","Could not unlock", err && err.message && (err.message.indexOf("backup")>-1 || err.message===CRYPTO_MSG)
+    msg.innerHTML=noteHTML("err","Wrong Admin passphrase", err && err.message===CRYPTO_MSG
       ? err.message
-      : "Wrong passphrase or wrong backup file. Use the original passphrase from Admin Setup (at least 10 characters) with its backup file. Tap Show passphrase to check what you typed.");
+      : "That passphrase did not unlock Admin. Check what you typed (tap Show passphrase) and try again. Stores must use Store Login with their own PIN.");
   });
 }
 $("btn-admin-unlock").addEventListener("click", function(){
-  adminUnlockFlow(storedAdminBackup(), false);
-});
-$("btn-admin-import").addEventListener("click", function(){
-  adminUnlockFlow((backupFileText || $("admin-backup-paste").value || "").trim(), true);
+  adminUnlockFlow(JSON.stringify(ADMIN_EMBEDDED_BACKUP), false);
 });
 $("admin-pass").addEventListener("keydown", function(ev){
   if(ev.key==="Enter"){ ev.preventDefault(); $("btn-admin-unlock").click(); }
@@ -1567,7 +1474,7 @@ function uniquePayloads(list){
 /* Backup way (Advanced section): uploaded CSV or pasted locked text. */
 $("btn-decrypt").addEventListener("click", function(){
   var status=$("decrypt-status");
-  if(!adminPrivateKey){ status.textContent="Tap Admin on the opening screen first."; goHome(); return; }
+  if(!adminPrivateKey){ status.textContent="Please log in as Admin first."; goHome(); return; }
   var unique=uniquePayloads(extractPayloads(csvFileText).concat(extractPayloads($("admin-paste").value)));
   if(!unique.length){ status.textContent="No encrypted reports found. Upload the Google Forms CSV or paste locked report text."; return; }
   decryptAndShow(unique, status, true);
@@ -1815,7 +1722,7 @@ $("btn-export").addEventListener("click", function(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 });
 
-/* start on the one-tap login screen: all stores + Admin */
+/* start on the login choice screen: Store Login or Admin Login */
 showScreen("home");
 </script>
 </body>
