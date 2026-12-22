@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Daily Store Report</title>
+<title>Daily Closing Report</title>
+<meta name="application-name" content="Daily Closing Report">
+<meta name="apple-mobile-web-app-title" content="Daily Closing Report">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Daily Closing Report">
+<meta name="description" content="Daily Closing Report — Store Login and Admin Login.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -202,7 +207,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         Each store sees only its own report
       </span>
-      <h1>Daily Store Report</h1>
+      <h1>Daily Closing Report</h1>
       <p class="sub">Store team: tap <strong>Store Login</strong>, select your store and enter your PIN. Admin: tap <strong>Admin Login</strong> and enter your passphrase.</p>
 
       <button type="button" class="biglogin store" id="btn-go-store">
@@ -225,7 +230,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
       <details>
         <summary>How it works</summary>
         <ul>
-          <li><strong>Store:</strong> tap Store Login, select <strong>your own store</strong>, enter <strong>your store&rsquo;s 4-digit PIN</strong> (given by Admin), fill the daily report and tap send. Your PIN opens only your store&rsquo;s form — you cannot see any other store&rsquo;s report. The report is locked (encrypted) on your phone before it is sent.</li>
+          <li><strong>Store:</strong> tap Store Login, select <strong>your own store</strong>, enter <strong>your store&rsquo;s 4-digit PIN</strong> (given by Admin), fill the daily closing report and tap send. Your PIN opens only your store&rsquo;s form — you cannot see any other store&rsquo;s report. The report is locked (encrypted) on your phone before it is sent.</li>
           <li><strong>Admin:</strong> tap Admin Login and enter your Admin passphrase. Reports then open directly — no backup file to import, on any phone or browser.</li>
           <li><strong>Keep it private:</strong> do not share your store PIN with other stores, and never share the Admin passphrase with stores. History is kept for 1 month, then it is hidden and should be deleted.</li>
         </ul>
@@ -272,7 +277,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
   <!-- ================= STORE REPORT ================= -->
   <section class="screen" id="screen-store-report">
     <div class="topbar">
-      <div class="who"><span id="store-who">Store</span><small>Daily report · encrypted on this phone</small></div>
+      <div class="who"><span id="store-who">Store</span><small>Daily Closing Report · encrypted on this phone</small></div>
       <button type="button" class="btn secondary small" id="btn-store-logout">Logout</button>
     </div>
 
@@ -602,7 +607,7 @@ td .sub{display:block;color:var(--muted);font-size:.82rem;text-align:left}
     </details>
   </section>
 
-  <p class="foot">Store Login with your own PIN · Admin Login with the Admin passphrase</p>
+  <p class="foot">Daily Closing Report · Store Login with your own PIN · Admin Login with the Admin passphrase</p>
 </main>
 
 <div class="modal" id="pic-modal" role="dialog" aria-modal="true" aria-label="Complaint picture">
@@ -1026,7 +1031,7 @@ $("btn-download-backup").addEventListener("click", function(){
     var blob=new Blob([text], {type:"application/json"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download="daily-store-report-private-key-backup.json";
+    a.download="daily-closing-report-private-key-backup.json";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
     backupDownloaded=true;
@@ -1295,7 +1300,7 @@ function unlockWithBackup(text, pass){
   var backup;
   try{ backup=JSON.parse(text); }catch(e){ return Promise.reject(new Error("That backup could not be read. Please use the backup file from Admin Setup.")); }
   if(backup.type!=="encrypted-daily-store-report-private-key" || !backup.ciphertext){
-    return Promise.reject(new Error("That is not a Daily Store Report private-key backup."));
+    return Promise.reject(new Error("That is not a Daily Closing Report private-key backup."));
   }
   return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"])
   .then(function(base){
@@ -1717,7 +1722,7 @@ $("btn-export").addEventListener("click", function(){
   var blob=new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="daily-store-reports-decrypted.csv";
+  a.download="daily-closing-reports-decrypted.csv";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 });
